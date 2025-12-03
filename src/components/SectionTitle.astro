@@ -9,6 +9,6 @@ interface Props {
 const { class: className = "" } = Astro.props;
 ---
 
-<h2 class={cn("text-4xl font-bold text-center mb-12", className)}>
+<h2 class={cn("text-3xl font-bold text-center mb-16 uppercase tracking-[0.15em]", className)}>
   <slot />
 </h2>

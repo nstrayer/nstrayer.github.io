@@ -2,16 +2,110 @@
 import { SITE_CONFIG } from '../data/constants';
 import { Button, buttonVariants } from "@/components/ui/button"
 import Section from './Section.astro';
-import RoughNotation from './ui/RoughNotation.astro';
 ---
 
-<Section id="hero" class="min-h-screen flex items-center text-left pt-20">
-  <h1 class="text-6xl md:text-4xl font-bold mb-4 bg-gradient-to-r from-primary to-primary-light bg-clip-text text-transparent">Hi, I'm Nick</h1>
-  <p class="text-2xl text-text-light mb-6">{SITE_CONFIG.title}</p>
-  <p class="mb-8 text-xl md:text-lg">I am a <RoughNotation type='underline'>principal software engineer</RoughNotation> at Posit building tools to help data scientists work better.</p>
-  <div class="flex gap-4 justify-evenly">
-    <a href="#contact" class={buttonVariants({variant: "outline"})}>Get in Touch</a>
-    <a href="#projects" class={buttonVariants({variant: "outline"})}>View My Work</a>
-    
+<Section id="hero" class="min-h-screen flex items-center justify-center relative overflow-hidden">
+  <div class="hero-content relative z-10 text-center max-w-4xl mx-auto px-8">
+    <div class="mb-8">
+      <span class="label text-primary tracking-[0.2em] text-sm font-medium">PRINCIPAL SOFTWARE ENGINEER</span>
+    </div>
+    <h1 class="text-7xl md:text-5xl font-bold mb-6 text-foreground tracking-tight">NICK STRAYER</h1>
+    <p class="text-xl md:text-lg mb-12 text-muted-foreground max-w-2xl mx-auto leading-relaxed">
+      Building tools to help data scientists work better at Posit.
+      Specializing in modern web applications and data visualization.
+    </p>
+    <div class="flex gap-6 justify-center">
+      <a href="#contact" class="hero-button">
+        <span>CONTACT</span>
+      </a>
+      <a href="#projects" class="hero-button hero-button-outline">
+        <span>PROJECTS</span>
+      </a>
+    </div>
   </div>
+
+  <!-- Geometric decorative elements -->
+  <div class="geometric-decoration geometric-decoration-1"></div>
+  <div class="geometric-decoration geometric-decoration-2"></div>
+  <div class="geometric-decoration geometric-decoration-3"></div>
 </Section>
+
+<style>
+  .hero-button {
+    padding: 1rem 2.5rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    font-size: 0.875rem;
+    background: hsl(var(--primary));
+    color: hsl(var(--primary-foreground));
+    transition: all 0.2s ease;
+    position: relative;
+    overflow: hidden;
+    display: inline-block;
+  }
+
+  .hero-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(43, 108, 176, 0.2);
+  }
+
+  .hero-button-outline {
+    background: transparent;
+    color: hsl(var(--primary));
+    border: 2px solid hsl(var(--primary));
+  }
+
+  .hero-button-outline:hover {
+    background: hsl(var(--primary));
+    color: hsl(var(--primary-foreground));
+  }
+
+  /* Geometric decorations */
+  .geometric-decoration {
+    position: absolute;
+    pointer-events: none;
+  }
+
+  .geometric-decoration-1 {
+    width: 300px;
+    height: 300px;
+    top: 10%;
+    right: -5%;
+    background-image: repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 10px,
+      hsl(var(--primary) / 0.05) 10px,
+      hsl(var(--primary) / 0.05) 20px
+    );
+    transform: rotate(15deg);
+  }
+
+  .geometric-decoration-2 {
+    width: 200px;
+    height: 200px;
+    bottom: 15%;
+    left: -3%;
+    border: 2px solid hsl(var(--primary) / 0.1);
+    transform: rotate(45deg);
+  }
+
+  .geometric-decoration-3 {
+    width: 150px;
+    height: 150px;
+    top: 20%;
+    left: 10%;
+    background: radial-gradient(
+      circle at center,
+      hsl(var(--primary) / 0.03) 2px,
+      transparent 2px
+    );
+    background-size: 20px 20px;
+  }
+
+  @media (max-width: 768px) {
+    .geometric-decoration {
+      display: none;
+    }
+  }
+</style>

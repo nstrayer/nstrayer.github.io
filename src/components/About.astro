@@ -2,25 +2,121 @@
 import { SITE_CONFIG } from "../data/constants";
 import Section from "./Section.astro";
 import SectionTitle from "./SectionTitle.astro";
-import RoughNotation from "./ui/RoughNotation.astro";
 ---
 
+<Section id="about" class="relative">
+  <SectionTitle>About</SectionTitle>
+
+  <div class="max-w-3xl mx-auto">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
+      <div class="stat-block">
+        <span class="stat-label">CURRENT</span>
+        <span class="stat-value">POSIT</span>
+        <span class="stat-desc">Principal Engineer</span>
+      </div>
+      <div class="stat-block">
+        <span class="stat-label">EDUCATION</span>
+        <span class="stat-value">PHD</span>
+        <span class="stat-desc">Vanderbilt University</span>
+      </div>
+      <div class="stat-block">
+        <span class="stat-label">FOCUS</span>
+        <span class="stat-value">DATA TOOLS</span>
+        <span class="stat-desc">Web & Visualization</span>
+      </div>
+    </div>
+
+    <div class="prose prose-lg max-w-none">
+      <p class="leading-relaxed text-lg mb-6">
+        I develop tools that enhance data scientists' workflows at <span class="highlight-org">Posit</span>.
+        My career spans multiple disciplines—from journalism at the <span class="highlight-org">New York Times</span>
+        to data science at <span class="highlight-org">Johns Hopkins Data Science Lab</span>
+        and geospatial visualization.
+      </p>
+      <p class="leading-relaxed text-lg mb-6">
+        My Ph.D. from Vanderbilt University focused on statistical methodologies for network data,
+        deep learning, and data visualization. At the University of Vermont, I studied statistics,
+        mathematics, and computer science.
+      </p>
+      <p class="leading-relaxed text-lg">
+        When not in "work mode," I enjoy photographing birds, running and hiking,
+        reading science fiction, and contributing to open-source projects.
+      </p>
+    </div>
+  </div>
+
+  <!-- Geometric accent -->
+  <div class="about-accent"></div>
+</Section>
+
 <style>
-  .highlight-place {
-    font-weight: 600; /* semibold */
-    color: var(--color-chart-3);
+  .stat-block {
+    text-align: center;
+    padding: 2rem 1rem;
+    border: 1px solid hsl(var(--border));
+    position: relative;
+    background: hsl(var(--card));
+  }
+
+  .stat-label {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    color: hsl(var(--muted-foreground));
+    margin-bottom: 0.5rem;
+  }
+
+  .stat-value {
+    display: block;
+    font-size: 1.75rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    color: hsl(var(--primary));
+    margin-bottom: 0.5rem;
+  }
+
+  .stat-desc {
+    display: block;
+    font-size: 0.875rem;
+    color: hsl(var(--foreground));
+  }
+
+  .highlight-org {
+    font-weight: 600;
+    color: hsl(var(--primary));
+    position: relative;
+  }
+
+  .highlight-org::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: hsl(var(--primary) / 0.3);
+  }
+
+  .about-accent {
+    position: absolute;
+    top: 20%;
+    right: -5%;
+    width: 100px;
+    height: 100px;
+    background: repeating-linear-gradient(
+      -45deg,
+      transparent,
+      transparent 5px,
+      hsl(var(--primary) / 0.05) 5px,
+      hsl(var(--primary) / 0.05) 10px
+    );
+    pointer-events: none;
+  }
+
+  @media (max-width: 768px) {
+    .about-accent {
+      display: none;
+    }
   }
 </style>
-
-<Section id="about">
-  <SectionTitle>About me</SectionTitle>
-    <p class="mt-4 leading-relaxed">
-      At <strong class="highlight-place">Posit</strong>, I develop tools that enhance data scientists' workflows. My career spans multiple disciplines—from being a journalist at the <strong class="highlight-place">New York Times</strong> to a data scientist at <strong class="highlight-place">Johns Hopkins Data Science Lab</strong> and even a "data artist in residence" at a geospatial visualization startup.
-    </p>
-    <p class="mt-4 leading-relaxed">
-      My <strong>Ph.D. from <span class="highlight-place">Vanderbilt University</span></strong> focused on <RoughNotation type="underline" color="var(--color-chart-5)">statistical methodologies for network data, deep learning, and data visualization.</RoughNotation> At the <strong class="highlight-place">University of Vermont</strong>, I studied statistics, mathematics, and computer science.
-    </p>
-    <p class="mt-4 leading-relaxed">
-      When I am not in "work mode," I enjoy photographing birds and my daughter, running and hiking, reading science fiction, and contributing to open-source projects.
-    </p>
-</Section>

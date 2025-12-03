@@ -2,27 +2,175 @@
 import { SKILLS } from '../data/constants';
 import Section from './Section.astro';
 import SectionTitle from './SectionTitle.astro';
+
+// Group skills by category for better organization
+const skillCategories = {
+  'LANGUAGES': ['TypeScript', 'JavaScript', 'Python', 'R', 'SQL', 'Rust'],
+  'FRAMEWORKS': ['React', 'Vue', 'Next.js', 'Node.js', 'Django', 'FastAPI'],
+  'TOOLS': ['Git', 'Docker', 'AWS', 'PostgreSQL', 'MongoDB', 'GraphQL'],
+  'SPECIALTIES': ['Data Visualization', 'Machine Learning']
+};
+
+// Create a map for easy lookup
+const skillsUsed = new Set();
 ---
 
-<Section id="skills">
+<Section id="skills" class="relative">
   <SectionTitle>Skills</SectionTitle>
-  <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8 text-center">
-    {SKILLS.map((skill) => <span class="skill-tag">{skill}</span>)}
+
+  <div class="max-w-4xl mx-auto">
+    {Object.entries(skillCategories).map(([category, categorySkills]) => (
+      <div class="skill-category mb-12">
+        <h3 class="category-label">{category}</h3>
+        <div class="skills-grid">
+          {categorySkills.filter(skill => {
+            if (SKILLS.includes(skill)) {
+              skillsUsed.add(skill);
+              return true;
+            }
+            return false;
+          }).map((skill, index) => (
+            <div class={`skill-tag density-${index % 3 + 1}`}>
+              <span>{skill.toUpperCase()}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    ))}
+
+    <!-- Other skills not in categories -->
+    {(() => {
+      const otherSkills = SKILLS.filter(skill => !skillsUsed.has(skill));
+      return otherSkills.length > 0 ? (
+        <div class="skill-category">
+          <h3 class="category-label">OTHER</h3>
+          <div class="skills-grid">
+            {otherSkills.map((skill, index) => (
+              <div class={`skill-tag density-${index % 3 + 1}`}>
+                <span>{skill.toUpperCase()}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      ) : null;
+    })()}
   </div>
+
+  <!-- Geometric accent with stipple pattern -->
+  <div class="skills-accent"></div>
 </Section>
 
 <style>
+  .skill-category {
+    margin-bottom: 3rem;
+  }
+
+  .category-label {
+    font-size: 0.875rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    color: hsl(var(--muted-foreground));
+    margin-bottom: 1.5rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid hsl(var(--border));
+  }
+
   .skills-grid {
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
     gap: 1rem;
-    justify-content: center;
   }
 
   .skill-tag {
-    background: hsl(var(--muted));
-    padding: 0.5rem 1rem;
-    border-radius: 9999px;
+    position: relative;
+    padding: 0.75rem 1rem;
+    text-align: center;
+    border: 1px solid hsl(var(--primary));
+    font-size: 0.75rem;
     font-weight: 500;
+    letter-spacing: 0.08em;
+    transition: all 0.2s ease;
+    overflow: hidden;
+    background: hsl(var(--card));
+  }
+
+  .skill-tag span {
+    position: relative;
+    z-index: 2;
+    color: hsl(var(--primary));
+  }
+
+  .skill-tag::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    opacity: 0.15;
+    pointer-events: none;
+  }
+
+  /* Different stipple densities */
+  .skill-tag.density-1::before {
+    background: radial-gradient(
+      circle at 4px 4px,
+      hsl(var(--primary)) 1px,
+      transparent 1px
+    );
+    background-size: 12px 12px;
+  }
+
+  .skill-tag.density-2::before {
+    background: radial-gradient(
+      circle at 4px 4px,
+      hsl(var(--primary)) 1px,
+      transparent 1px
+    );
+    background-size: 8px 8px;
+  }
+
+  .skill-tag.density-3::before {
+    background: radial-gradient(
+      circle at 2px 2px,
+      hsl(var(--primary)) 0.8px,
+      transparent 0.8px
+    );
+    background-size: 4px 4px;
+  }
+
+  .skill-tag:hover {
+    background: hsl(var(--primary));
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(43, 108, 176, 0.2);
+  }
+
+  .skill-tag:hover span {
+    color: hsl(var(--primary-foreground));
+  }
+
+  .skill-tag:hover::before {
+    opacity: 0;
+  }
+
+  .skills-accent {
+    position: absolute;
+    bottom: 10%;
+    left: -8%;
+    width: 150px;
+    height: 150px;
+    border: 2px solid hsl(var(--primary) / 0.1);
+    transform: rotate(30deg);
+    pointer-events: none;
+  }
+
+  @media (max-width: 768px) {
+    .skills-grid {
+      grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+    }
+
+    .skills-accent {
+      display: none;
+    }
   }
 </style>
