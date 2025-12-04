@@ -50,10 +50,19 @@
     z-index: -2;
     /* Base warm paper-like background */
     background: var(--background);
-    /* Subtle radial gradients for aged paper warmth variation */
+    /* Subtle radial gradients for aged paper warmth variation - light mode */
     background-image: 
       radial-gradient(ellipse at 30% 20%, oklch(0.97 0.01 85 / 0.4), transparent 50%),
       radial-gradient(ellipse at 70% 80%, oklch(0.96 0.01 85 / 0.3), transparent 50%);
+    transition: background 0.3s ease, background-image 0.3s ease;
+  }
+
+  /* Dark mode background gradients */
+  :global(.dark) #background {
+    /* Subtle blue-tinted radial gradients for dark mode depth */
+    background-image: 
+      radial-gradient(ellipse at 30% 20%, oklch(0.22 0.08 245 / 0.5), transparent 50%),
+      radial-gradient(ellipse at 70% 80%, oklch(0.20 0.07 245 / 0.4), transparent 50%);
   }
 
   /* Paper grain texture layer - sits on top of the base background */
@@ -70,5 +79,14 @@
     /* Slightly reduced opacity for more subtle texture */
     opacity: 0.09;
     pointer-events: none;
+    transition: background 0.3s ease, opacity 0.3s ease;
+  }
+
+  /* Dark mode paper grain - lighter and less visible */
+  :global(.dark) #background::after {
+    /* Darker grain color for dark mode */
+    background: oklch(0.25 0.06 245);
+    /* Reduced opacity for subtle texture in dark mode */
+    opacity: 0.06;
   }
 </style>

@@ -9,6 +9,7 @@ import {
   navigationMenuTriggerStyle,
 } from "@/components/ui/navigation-menu";
 import { cn } from "@/lib/utils";
+import { DarkModeToggle } from "@/components/ui/DarkModeToggle";
 
 const navItems = [
   { href: "#about", label: "About" },
@@ -49,8 +50,15 @@ export function Navigation() {
           </NavigationMenuList>
         </NavigationMenu>
 
+        {/* Dark Mode Toggle - visible on all screen sizes */}
+        <div className="hidden md:flex items-center ml-2">
+          <DarkModeToggle />
+        </div>
+
         {/* Mobile Navigation */}
-        <div className="flex md:hidden relative">
+        <div className="flex md:hidden items-center gap-2">
+          {/* Dark Mode Toggle for mobile */}
+          <DarkModeToggle />
           <NavigationMenu>
             <NavigationMenuList>
               <NavigationMenuItem>

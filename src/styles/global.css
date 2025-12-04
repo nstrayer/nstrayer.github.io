@@ -88,6 +88,8 @@
     oklch(0.32 0.12 245) 1px,
     transparent 1px
   );
+  /* Navigation paper texture base color */
+  --nav-paper-texture: oklch(0.96 0.008 85);
 }
 
 .dark {
@@ -123,16 +125,34 @@
   --sidebar-accent-foreground: oklch(0.92 0.02 85);
   --sidebar-border: oklch(0.92 0.02 85 / 0.15);
   --sidebar-ring: oklch(0.65 0.08 245);
+  /* Dark mode stippled patterns - inverted from light mode */
+  --stipple-light: radial-gradient(
+    circle at center,
+    oklch(0.18 0.06 245) 1px,
+    transparent 1px
+  );
+  --stipple-dark: radial-gradient(
+    circle at center,
+    oklch(0.92 0.02 85) 1px,
+    transparent 1px
+  );
+  /* Navigation paper texture for dark mode */
+  --nav-paper-texture: oklch(0.22 0.07 245);
 }
 
 @layer base {
   * {
     @apply border-border outline-ring/50;
   }
+  html {
+    /* Smooth color transitions for dark mode toggle */
+    transition: color 0.3s ease, background-color 0.3s ease;
+  }
   body {
     /* Background is transparent to allow the paper texture from Background.astro to show through */
     @apply text-foreground;
     background: transparent;
+    transition: color 0.3s ease;
   }
   .project-description p a {
     @apply text-foreground underline;
@@ -198,13 +218,19 @@
     left: 0;
     right: 0;
     bottom: 0;
-    /* Warm tone matching the background - grain filter darkens parts of it */
-    background: oklch(0.96 0.008 85);
+    /* Tone matching the background - grain filter darkens parts of it */
+    background: var(--nav-paper-texture);
     filter: url(#paper-grain);
     /* Same opacity as background texture */
     opacity: 0.09;
     pointer-events: none;
     z-index: -1;
+    transition: background 0.3s ease;
+  }
+  
+  /* Reduce grain opacity in dark mode */
+  .dark .fixed.top-0.w-full.bg-background::after {
+    opacity: 0.06;
   }
 
   /* Navigation link with animated stippled underline - grows from center */
@@ -284,7 +310,7 @@
 
   .skill-tag:hover {
     transform: translateY(-3px) rotate(1deg);
-    box-shadow: 0 4px 8px oklch(0.32 0.12 245 / 0.15);
+    box-shadow: 0 4px 8px var(--border);
   }
 
   .skill-tag:active {
