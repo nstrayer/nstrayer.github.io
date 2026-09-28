@@ -1,0 +1,20 @@
+---
+/** The list of page sections, shown beside the introduction and in the mobile contents sheet.
+    Its styles live in global.css so both places share them. */
+const navItems = [
+  { href: '#posts', label: 'Posts' },
+  { href: '#projects', label: 'Selected work' },
+  { href: '#about', label: 'About' },
+  { href: '#cv-resume', label: 'CV & resume' },
+  { href: '#contact', label: 'Contact' },
+];
+---
+
+<nav class="page-navigation" aria-label="On this page">
+  <p class="navigation-label">On this page</p>
+  <ul>
+    {navItems.map(({ href, label }) => (
+      <li><a href={href}>{label}</a></li>
+    ))}
+  </ul>
+</nav>
