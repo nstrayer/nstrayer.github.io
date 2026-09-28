@@ -3,10 +3,10 @@
 Source for [nickstrayer.me](https://nickstrayer.me), hosted on GitHub Pages from
 [nstrayer/nstrayer.github.io](https://github.com/nstrayer/nstrayer.github.io).
 
-The site uses Astro 7, React 19, Tailwind CSS 4, and TypeScript. Its current design
-features a photographic paper texture, textured ink headings, fine rules, and
-uncropped borderless project images. Labels use sentence case and navigation
-works without client-side JavaScript.
+The site uses Astro 7, Tailwind CSS 4 (for its reset only), and TypeScript, with no
+client-side framework. Its current design features a photographic paper texture,
+textured ink headings, fine rules, and uncropped borderless project images. Labels
+use sentence case and navigation works without client-side JavaScript.
 
 ## Local development
 
@@ -42,10 +42,9 @@ Use `npm run preview -- stop` to stop a production preview.
 - `src/content/posts/`: Markdown posts; copy an existing file to start a new one
 - `src/content.config.ts`: post frontmatter schema, including the optional AI disclosure
 - `src/components/`: page sections and reusable components
-- `src/styles/global.css`: Tailwind theme and shared styles
+- `src/styles/global.css`: color and type tokens and shared styles
 - `public/`: static images, favicon, and custom-domain `CNAME`
-- `src/components/background/`: retained WebGL experiments; the current background
-  is the paper texture in `src/components/Background.astro`
+- `src/components/Background.astro`: the fixed paper sheet behind the page
 
 ### Adding a post
 
@@ -84,17 +83,17 @@ Table: Error rate for the **current** tool schema.
 
 ## Paper background
 
-The background uses the supplied `Texturelabs_Paper_373XL.jpg` from [Texturelabs](https://texturelabs.org), resized into WebP assets in `src/assets/`. The original stays outside the published site. To regenerate the assets after installing dependencies, run `node scripts/prepare-paper-texture.mjs`.
+The background uses the supplied `Texturelabs_Paper_373XL.jpg` from [Texturelabs](https://texturelabs.org), resized into WebP assets in `src/assets/`. The original stays outside the published site. To regenerate the assets after installing dependencies, run `node scripts/prepare-paper-texture.mjs`; it also flattens the photo's large blotches and dark edges so only the fine grain remains.
 
-The page uses the `.paper-surface` treatment in `src/styles/global.css`. Adjust `--paper-opacity` there to change the texture's strength (currently `0.40`). Brightness and contrast apply only to the decorative layer behind the text. The sheet does not tile or animate; print and increased-contrast modes omit the texture.
+The page uses the `.paper-surface` treatment in `src/styles/global.css`: the grain is multiply-blended over the cream `--background`, so it shades the paper without graying it. Adjust `--paper-opacity` there to change the texture's strength (currently `0.55`). The sheet does not tile or animate; print and increased-contrast modes omit the texture.
 
-Headings and paragraphs use multiply blending to feel printed onto the paper. Large `.ink-heading` titles also clip the paper image into a dense navy fill; `--ink-coverage` controls how much grain shows within the letters (currently `90%` ink). The text remains selectable, with native sharp edges. Dark mode, print, and increased-contrast modes use solid text. Keep section and hero-content z-indices automatic so text can blend with the page backdrop.
+Headings, paragraphs, and content images use multiply blending to feel printed onto the paper (images get their own compositing layer so Safari blends them too). Large `.ink-heading` titles also clip the paper image into a dense navy fill; `--ink-coverage` controls how much grain shows within the letters (currently `90%` ink). The text remains selectable, with native sharp edges. Dark mode, print, and increased-contrast modes use solid text. Keep section and hero-content z-indices automatic so text can blend with the page backdrop.
 
 ## Page layout
 
 The header and introduction fill the first screen, with content allowed to grow on smaller screens. They share `.page-width` with the sections below. Navigation sits beside the introduction on desktop and wraps below it on mobile. Use sentence-case labels and simple rules; avoid decorative numbering and figure labels.
 
-Posts appear before Selected work, with compact title/description/date entries and more space around the section itself. Selected work uses small, uncropped, borderless thumbnails beside descriptions. `src/data/projects.json` supports optional `category` and `caption` fields for useful context. Local raster images are resized into responsive WebP variants by Astro; GIFs and remote images retain their original formats. The first six projects are visible, with the remaining projects in a native `<details>` disclosure that works without JavaScript.
+Posts appear before Selected work as a dated list, with the date and tags in a narrow column beside each title. Selected work uses uncropped, borderless images beside descriptions on desktop; on phones each entry leads with its title, then the image, then the points. Every project in `src/data/projects.json` has a `category` and an image `caption`. Local raster images are resized into responsive WebP variants by Astro; GIFs and remote images retain their original formats. The first six projects are visible, with the remaining projects in a native `<details>` disclosure that works without JavaScript.
 
 ## Deployment
 
