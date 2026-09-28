@@ -14,6 +14,8 @@
   },
   {
     "title": "A graphical experiment of exponential spread",
+    "category": "Interactive explainer · Observable",
+    "caption": "Infection spreading through a network of nodes.",
     "link": "https://observablehq.com/@nstrayer/a-graphical-experiment-of-exponential-spread",
     "photo": "/epidemic_spread.png",
     "github": "",
@@ -25,6 +27,8 @@
   },
   {
     "title": "DataDrivenCV package",
+    "category": "R package",
+    "caption": "The package logo: data flowing into a CV.",
     "link": "http://nickstrayer.me/datadrivencv/",
     "photo": "https://nickstrayer.me/datadrivencv/reference/figures/logo.svg",
     "github": "https://github.com/nstrayer/datadrivencv",
@@ -36,6 +40,8 @@
   },
   {
     "title": "PheWAS-ME",
+    "category": "Shiny app",
+    "caption": "Linked Manhattan plot, upset plot, and network views.",
     "link": "https://prod.tbilab.org/phewas_me_info/",
     "photo": "/projectPics/phewasMe.jpeg",
     "github": "https://github.com/tbilab/meToolkit",
@@ -47,6 +53,8 @@
   },
   {
     "title": "t-SNE explained in plain JavaScript",
+    "category": "Interactive explainer · Observable",
+    "caption": "A Gaussian kernel giving the similarity P(i|j).",
     "link": "https://observablehq.com/@nstrayer/t-sne-explained-in-plain-javascript",
     "photo": "https://static.observableusercontent.com/thumbnail/7a8ed08e2b0a66f1ce25d14a30e8781a55b60293567f0e688385a6d150d728d3.jpg",
     "github": "",
@@ -57,6 +65,8 @@
   },
   {
     "title": "JavaScript statistics snippets",
+    "category": "Code snippets · Observable",
+    "caption": "Scissors snipping through the word “stats.”",
     "link": "https://observablehq.com/@nstrayer/javascript-statistics-snippets",
     "photo": "https://user-images.githubusercontent.com/6764693/57027780-e937e680-6c02-11e9-832a-cb42ff6de5dd.png",
     "github": "",
@@ -67,6 +77,8 @@
   },
   {
     "title": "Shinysense",
+    "category": "R package",
+    "caption": "Swiping to rate a stats quote in a Shiny app.",
     "link": "https://github.com/nstrayer/shinysense",
     "photo": "/projectPics/shinysense.gif",
     "github": "https://github.com/nstrayer/shinysense/",
@@ -78,6 +90,8 @@
   },
   {
     "title": "What are p-values, really?",
+    "category": "Explainer",
+    "caption": "Heads and tails tallied across repeated coin flips.",
     "link": "http://nickstrayer.me/pValueExplainer/",
     "photo": "/projectPics/pvalues.png",
     "github": "https://github.com/nstrayer/pValueExplainer/",
@@ -89,6 +103,8 @@
   },
   {
     "title": "Data visualization best practices in R",
+    "category": "Course · DataCamp",
+    "caption": "The course page, slides, and a coding exercise.",
     "link": "https://www.datacamp.com/courses/visualization-best-practices-in-r",
     "photo": "/vis_best_practices.jpg",
     "github": "",
@@ -100,6 +116,8 @@
   },
   {
     "title": "Making nice-looking websites using R Markdown",
+    "category": "Tutorial · Vanderbilt",
+    "caption": "The About Me page of a sample R Markdown site.",
     "link": "http://nickstrayer.me/RMarkdown_Sites_tutorial/",
     "photo": "/projectPics/markdown_sites.png",
     "github": "https://github.com/nstrayer/RMarkdown_Sites_tutorial",
@@ -112,6 +130,8 @@
   },
   {
     "title": "Conditional survival curves on truncated survival data",
+    "category": "Interactive explainer · bl.ocks.org",
+    "caption": "Subjects’ follow-up times, staggered by age of entry.",
     "link": "http://bl.ocks.org/nstrayer/4e613a109707f0487da87300097ca502",
     "photo": "/projectPics/survival_curve.png",
     "github": "https://gist.github.com/nstrayer/4e613a109707f0487da87300097ca502",
@@ -124,6 +144,8 @@
   },
   {
     "title": "Reusable statistics plots in D3",
+    "category": "JavaScript library · bl.ocks.org",
+    "caption": "Reusable dotplots comparing birds and mammals.",
     "link": "http://bl.ocks.org/nstrayer/37a503dd1db369a8f7e3ce21757e19ee",
     "photo": "/projectPics/reusableCharts.png",
     "github": "https://github.com/nstrayer/d3Stats",
@@ -136,6 +158,8 @@
   },
   {
     "title": "What’s in season?",
+    "category": "Visualization",
+    "caption": "A month-by-month season wheel over a map of Alaska.",
     "link": "http://nickstrayer.me/growingSeasons",
     "photo": "/projectPics/growingSeasons.png",
     "github": "https://github.com/nstrayer/growingSeasons",
@@ -148,6 +172,8 @@
   },
   {
     "title": "Data visualization in R",
+    "category": "Workshop · Vanderbilt",
+    "caption": "A spaghetti plot of 26 overlapping lines.",
     "link": "http://nickstrayer.me/visualization_in_r/",
     "photo": "/projectPics/rVisualization.png",
     "github": "https://github.com/nstrayer/visualization_in_r",
@@ -159,6 +185,8 @@
   },
   {
     "title": "Binomially distributed fun!",
+    "category": "Interactive explainer",
+    "caption": "Successes and failures with a 95% confidence interval.",
     "link": "http://nickstrayer.me/binomialFun/",
     "photo": "/projectPics/binomial.png",
     "github": "https://github.com/nstrayer/binomialFun",
@@ -171,6 +199,8 @@
   },
   {
     "title": "The likelihood function",
+    "category": "Interactive explainer",
+    "caption": "A binomial likelihood with 1/8 and 1/16 support intervals.",
     "link": "http://nickstrayer.me/likelihood",
     "photo": "/projectPics/likelihood.png",
     "github": "https://github.com/nstrayer/likelihood",
@@ -182,6 +212,8 @@
   },
   {
     "title": "Confidence intervals explained",
+    "category": "Interactive explainer",
+    "caption": "Repeated intervals, with misses highlighted in red.",
     "link": "http://nickstrayer.me/binomialFun/confidenceIntervals",
     "photo": "/projectPics/confidenceIntervals.png",
     "github": "https://github.com/nstrayer/binomialFun",
@@ -193,6 +225,8 @@
   },
   {
     "title": "Probability integral transformations",
+    "category": "Interactive explainer",
+    "caption": "Normal samples mapped through the normal CDF.",
     "link": "http://nickstrayer.me/distributionTransforms/",
     "photo": "/projectPics/integralTransform.png",
     "github": "https://github.com/nstrayer/distributionTransforms",
@@ -204,6 +238,8 @@
   },
   {
     "title": "Where are wildfires burning?",
+    "category": "Visualization",
+    "caption": "Fire detections across the Pacific Northwest.",
     "link": "http://nickstrayer.me/wildfires/",
     "photo": "/projectPics/wildfires.png",
     "github": "https://github.com/nstrayer/wildfires",
@@ -215,6 +251,8 @@
   },
   {
     "title": "Interactive Manhattan plot R package",
+    "category": "R package",
+    "caption": "A Manhattan plot with a significance threshold line.",
     "link": "http://nickstrayer.me/D3ManhattanPlots/",
     "photo": "/projectPics/d3Manhattan.png",
     "github": "https://github.com/nstrayer/D3ManhattanPlots",
@@ -225,6 +263,8 @@
   },
   {
     "title": "State farmers market profiles",
+    "category": "Visualization",
+    "caption": "Parallel coordinates tracing states across three metrics.",
     "link": "http://nickstrayer.me/marketStory/",
     "photo": "/marketStory.png",
     "github": "https://github.com/nstrayer/marketStory",
@@ -237,6 +277,8 @@
   },
   {
     "title": "What do farmers markets sell?",
+    "category": "Visualization",
+    "caption": "More than eight thousand farmers markets on one map.",
     "link": "http://nickstrayer.me/farmersMarkets/",
     "photo": "/farmersMarkets.png",
     "github": "https://github.com/nstrayer/farmersMarkets",
@@ -250,6 +292,8 @@
   },
   {
     "title": "Interactive Manhattan plot viewer",
+    "category": "Visualization",
+    "caption": "A bar-style Manhattan plot of SNP associations.",
     "link": "http://www.uvm.edu/~nstrayer/manhattanPlots",
     "photo": "/projectPics/manhattanPlots.png",
     "github": "https://github.com/nstrayer/manhattanPlots",
@@ -262,6 +306,8 @@
   },
   {
     "title": "Learn ASL numbers with Leap Motion",
+    "category": "Leap Motion app · University of Vermont",
+    "caption": "The app cheering on a correct sign for two.",
     "link": "http://www.uvm.edu/~nstrayer/signLanguage",
     "photo": "/projectPics/signLanguage.jpg",
     "github": "https://github.com/nstrayer/cs228/tree/master/final",
@@ -274,6 +320,8 @@
   },
   {
     "title": "Experimental Leap Motion + D3.js project",
+    "category": "Leap Motion app",
+    "caption": "A hand waving over a Leap Motion, mirrored on screen.",
     "link": "http://www.uvm.edu/~nstrayer/leapD3",
     "photo": "/projectPics/leap.jpg",
     "github": "https://github.com/nstrayer/leapD3",
@@ -287,6 +335,8 @@
   },
   {
     "title": "Polio’s impact on the United States",
+    "category": "Class project · University of Vermont",
+    "caption": "Polio counts by state for 1931.",
     "link": "http://www.uvm.edu/~nstrayer/histOfPolio",
     "photo": "/projectPics/polioHist.jpg",
     "github": "https://github.com/nstrayer/math295",
@@ -297,6 +347,8 @@
   },
   {
     "title": "LabInTheWild interactive visualization",
+    "category": "Visualization · University of Michigan",
+    "caption": "Five countries ordered by their average scores.",
     "link": "http://www.labinthewild.org/studies/visualization/",
     "photo": "/projectPics/labInTheWild.jpg",
     "github": "",
@@ -306,6 +358,8 @@
   },
   {
     "title": "Alternative energy filling stations in the U.S.",
+    "category": "Visualization",
+    "caption": "Hexbinned alternative energy stations across the U.S.",
     "link": "http://www.uvm.edu/~nstrayer/fillingStations",
     "photo": "/projectPics/fillingStations.jpg",
     "github": "https://github.com/nstrayer/hexbinFillingStations",
@@ -315,6 +369,8 @@
   },
   {
     "title": "Marvel vs. DC in the theater",
+    "category": "Visualization",
+    "caption": "Marvel films in red and DC films in blue, ranked.",
     "link": "http://www.uvm.edu/~nstrayer/superHeroes",
     "photo": "/projectPics/superHeroes.jpg",
     "github": "https://github.com/nstrayer/superheroes",
@@ -324,6 +380,8 @@
   },
   {
     "title": "Where does California get its energy?",
+    "category": "Visualization",
+    "caption": "Power plants across California, colored by source.",
     "link": "http://www.uvm.edu/~nstrayer/powerVis",
     "photo": "/projectPics/CAPower.jpg",
     "github": "https://github.com/nstrayer/caPowerViz",
