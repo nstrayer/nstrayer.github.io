@@ -50,8 +50,10 @@ const { title, description = 'Nick Strayer’s personal website and portfolio.' 
   .site-opening--full {
     display: flex;
     flex-direction: column;
-    min-height: 100vh;
-    min-height: 100svh;
+    /* Stop short of the full screen so the first section's rule and heading show
+       at the bottom, signalling that the page continues. */
+    min-height: calc(100vh - 6rem);
+    min-height: calc(100svh - 6rem);
   }
 
   @media print {

@@ -6,8 +6,6 @@ tags:
   - LLMs
 ai:
   statement: No AI used to write or edit (sorry) this post.
-  tools:
-    - Codex
 ---
 
 I'm working on a new project at Posit that involves a lot of building on the internals of LLM agents. In this project I recently added a new parameter to a tool that had existed for a while without problems. I titled the parameter `description` and it was used to provide a plain-language description of what the code the agent wrote for the tool call was doing. Like how you'd describe a simple script's contents to a colleague. E.g., "Read in the csv, filter out NAs, print the first 10 rows."

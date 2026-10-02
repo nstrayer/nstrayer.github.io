@@ -1,10 +1,10 @@
 ---
 interface Props {
   statement: string;
-  tools: string[];
+  tools?: string[];
 }
 
-const { statement, tools } = Astro.props;
+const { statement, tools = [] } = Astro.props;
 ---
 
 <aside class="ai-attribution" aria-labelledby="ai-attribution-title">
@@ -12,12 +12,14 @@ const { statement, tools } = Astro.props;
     <h2 id="ai-attribution-title">How AI was used in the building of this post</h2>
   </header>
   <p>{statement}</p>
-  <div class="tools-row">
-    <span class="tools-label">Tools</span>
-    <ul aria-label="AI tools used">
-      {tools.map((tool) => <li>{tool}</li>)}
-    </ul>
-  </div>
+  {tools.length > 0 && (
+    <div class="tools-row">
+      <span class="tools-label">Tools</span>
+      <ul aria-label="AI tools used">
+        {tools.map((tool) => <li>{tool}</li>)}
+      </ul>
+    </div>
+  )}
 </aside>
 
 <style>

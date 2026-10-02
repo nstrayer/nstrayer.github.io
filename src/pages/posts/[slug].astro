@@ -46,6 +46,8 @@ const { title, description, publishedAt, updatedAt, tags, ai } = post.data;
       </div>
 
       {ai && <AIAttribution statement={ai.statement} tools={ai.tools} />}
+
+      <a class="text-link post-end" href="/posts/"><span aria-hidden="true">←</span> All posts</a>
     </article>
   </main>
 </Layout>
@@ -61,6 +63,11 @@ const { title, description, publishedAt, updatedAt, tags, ai } = post.data;
     width: 100%;
     max-width: 45rem;
     margin: 0 auto;
+  }
+
+  .post-end {
+    display: inline-block;
+    margin-top: 3rem;
   }
 
   .post-header {

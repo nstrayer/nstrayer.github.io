@@ -73,6 +73,13 @@ September 24, 2026, final design pass:
 
 Horizontal scroll on the user's phone: not reproduced in Chrome emulation (240–430px) or in Safari in the iOS Simulator. Waiting on the page, browser, and text-size details from the user.
 
+October 2, 2026 review pass:
+- **Copy:** all three titles are accurate (software engineer, principal level, former tech lead on Positron notebooks). The user has moved to a more general role. The intro and meta description now read "I am a principal software engineer at Posit, building AI-assisted tools for data science." About says "where I led development of the Jupyter notebook experience in Positron," and the Positron card is in the past tense. The header tagline is unchanged.
+- **AI note:** Codex removed from the tool-schema post; `ai.tools` is now optional (defaults to `[]`) and the Tools row hides when empty. The statement wording "(sorry)" is kept as is.
+- **Kept by choice:** the post description has no closing period, the contact link stays labeled "Twitter", all 30 projects stay, and About keeps its bold names.
+- **Layout:** the homepage opening is `calc(100svh - 6rem)`, so the Posts rule and heading show at the bottom of the first screen. The Posts heading, intro and list share the list's 46rem measure. Project description points have a 0.25rem gap on desktop (0.5rem on phones). The expanded project list has a faint rule above it and a second "Fewer projects ↑" button at the end, which closes the list and returns to the summary; it's hidden without JS. Posts end with an "← All posts" link.
+- Still open: recrop the cut-off project images (R Markdown site, D3 dotplots).
+
 Still open (content and cleanup): project categories and captions beyond Positron, post copy typos, the AI note that lists Codex while saying no AI was used, "tech lead" in constants vs "principal software engineer" in the intro, the favicon, social meta tags, and dead code (Skills, Card, SectionDivider, `ui/*`, WebGL, React; the Tailwind utilities are unused apart from preflight).
 
 The user prefers sentence-case labels and understated print cues. They dislike all-caps text and literal publication conventions such as "Fig. 01"; favor typography, spacing, alignment, and fine rules over decorative numbering.

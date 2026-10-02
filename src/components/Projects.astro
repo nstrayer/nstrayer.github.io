@@ -23,9 +23,27 @@ const moreProjects = PROJECTS.slice(INITIAL_PROJECT_COUNT);
       <div class="project-list additional-projects">
         {moreProjects.map(project => <ProjectCard {...project} />)}
       </div>
+      <button type="button" class="text-link close-projects" hidden>
+        Fewer projects <span aria-hidden="true">↑</span>
+      </button>
     </details>
   )}
 </Section>
+
+<script>
+  // The summary sits above the expanded list, so a second toggle at the end closes it
+  // and returns the reader to where the list opened.
+  const details = document.querySelector<HTMLDetailsElement>('.more-projects');
+  const close = details?.querySelector<HTMLButtonElement>('.close-projects');
+  if (details && close) {
+    close.hidden = false;
+    close.addEventListener('click', () => {
+      details.open = false;
+      details.querySelector('summary')?.scrollIntoView({ block: 'center', behavior: 'instant' });
+      details.querySelector('summary')?.focus();
+    });
+  }
+</script>
 
 <style>
   .project-list { display: grid; gap: 1.75rem; }
@@ -34,5 +52,7 @@ const moreProjects = PROJECTS.slice(INITIAL_PROJECT_COUNT);
   summary::-webkit-details-marker { display: none; }
   .when-open, details[open] .when-closed { display: none; }
   details[open] .when-open { display: inline; }
-  .additional-projects { margin-top: 2rem; }
+  .additional-projects { margin-top: 1.75rem; border-top: 1px solid var(--rule-faint); padding-top: 1.75rem; }
+  .close-projects { display: block; margin-top: 2rem; cursor: pointer; }
+  .close-projects[hidden] { display: none; }
 </style>

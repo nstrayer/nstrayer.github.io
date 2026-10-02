@@ -97,7 +97,7 @@ const localImage = typeof photo === 'string'
   .project-category { margin-bottom: 0.625rem; font-size: var(--text-caption); color: var(--muted-foreground); }
   h3 { font-size: var(--text-h3); margin-bottom: 0.75rem; }
   .project-description { max-width: 65ch; }
-  .project-description > p + p { margin-top: 0.5rem; }
+  .project-description > p + p { margin-top: 0.25rem; }
   .project-links { margin-top: 0.75rem; }
 
   /* Phones: the title leads, the image spans the column, and the points read as a
@@ -110,6 +110,7 @@ const localImage = typeof photo === 'string'
     .project-figure { max-width: none; margin-bottom: 1.25rem; }
     .project-image { max-height: 13rem; }
     .project-description > p { position: relative; padding-left: 1.125rem; }
+    .project-description > p + p { margin-top: 0.5rem; }
     .project-description > p::before {
       content: '';
       position: absolute;
