@@ -10,17 +10,22 @@ const posts = (await getCollection('posts', ({ data }) => !data.draft))
 ---
 
 <Section id="posts">
-  <div class="posts-heading">
-    <SectionTitle>Posts</SectionTitle>
-    <a class="all-posts text-link" href="/posts/">View all posts <span aria-hidden="true">→</span></a>
+  <div class="posts-column">
+    <div class="posts-heading">
+      <SectionTitle>Posts</SectionTitle>
+      <a class="all-posts text-link" href="/posts/">View all posts <span aria-hidden="true">→</span></a>
+    </div>
+    <p class="intro">Short notes on software, data, visualization, and things learned along the way.</p>
+    <PostList posts={posts} />
   </div>
-  <p class="intro">Short notes on software, data, visualization, and things learned along the way.</p>
-  <PostList posts={posts} />
 </Section>
 
 <style>
   :global(#posts) { padding-bottom: 4rem; }
   :global(#posts > .section-inner) { padding-top: 2rem; }
+
+  /* Matches the post list's measure so "View all posts" ends where the list does. */
+  .posts-column { max-width: 46rem; }
 
   .posts-heading {
     display: flex;

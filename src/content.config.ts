@@ -14,7 +14,7 @@ const posts = defineCollection({
     ai: z
       .object({
         statement: z.string(),
-        tools: z.array(z.string()).min(1),
+        tools: z.array(z.string()).default([]),
       })
       .optional(),
   }),
