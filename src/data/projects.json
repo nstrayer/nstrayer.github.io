@@ -1,5 +1,18 @@
 [
   {
+    "title": "Braids",
+    "category": "AI agent · Posit",
+    "caption": "Revisiting a plot before and after adding trend lines.",
+    "link": "https://posit-dev.github.io/braids-guide/setup-desktop.html",
+    "photo": "/projectPics/braids.png",
+    "github": "",
+    "description": [
+      "Ask a question about your data in plain language. Braids writes and runs the code, then lets you inspect how it produced each plot or table.",
+      "I built the first prototype, designed the interface and the agent’s tools, and tuned its system prompt.",
+      "I worked with data scientists on ways to revise a plot, return to an earlier version, and see the code behind each result."
+    ]
+  },
+  {
     "title": "Positron IDE",
     "category": "Software · Posit",
     "caption": "Code, data, and plots in one workspace.",
