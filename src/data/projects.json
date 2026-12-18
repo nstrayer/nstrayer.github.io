@@ -10,7 +10,9 @@
       "Ask a question about your data in plain language. Braids writes and runs the code, then lets you inspect how it produced each plot or table.",
       "I built the first prototype, designed the interface and the agent’s tools, and tuned its system prompt.",
       "I worked with data scientists on ways to revise a plot, return to an earlier version, and see the code behind each result."
-    ]
+    ],
+    "group": "Software",
+    "id": "braids"
   },
   {
     "title": "Positron IDE",
@@ -23,6 +25,49 @@
       "A next-generation, language-agnostic data science IDE and spiritual successor to RStudio, built by Posit to unify data exploration, analysis, and production workflows.",
       "Served as tech lead for the Jupyter notebooks experience, building a reimagined notebook editor from the ground up.",
       "Built AI-native notebook interactions that bring assistance directly into the analysis workflow."
+    ],
+    "group": "Software",
+    "id": "positron"
+  },
+  {
+    "id": "shiny",
+    "title": "ShinyUiEditor",
+    "group": "Software",
+    "category": "Software · Posit",
+    "link": "",
+    "photo": "/projectPics/layout-diagram.svg",
+    "caption": "A schematic of a grid layout.",
+    "github": "https://github.com/rstudio/shinyuieditor",
+    "description": [
+      "A CSS Grid demo I built grew into a drag-and-drop editor for Shiny apps. I led development through release, keeping the visual layout and the underlying code in sync."
+    ]
+  },
+  {
+    "id": "migration",
+    "title": "The Great Student Migration",
+    "caption": "Where freshmen went to attend out-of-state public universities in 2014.",
+    "group": "Journalism",
+    "category": "The New York Times · 2016",
+    "link": "https://www.nytimes.com/interactive/2016/08/26/us/college-student-migration.html",
+    "linkLabel": "Read the story",
+    "photo": "",
+    "github": "",
+    "description": [
+      "I called universities and state officials to check the numbers and correct reporting errors. I built 100 maps showing where students went to college."
+    ]
+  },
+  {
+    "id": "wildfires",
+    "title": "Wildfire seasons",
+    "caption": "Large fires in 2016 and the change in average wildfire size over time.",
+    "group": "Journalism",
+    "category": "The New York Times · 2016",
+    "link": "https://www.nytimes.com/interactive/2016/07/25/us/wildfire-seasons-los-angeles.html",
+    "linkLabel": "Read the story",
+    "photo": "",
+    "github": "",
+    "description": [
+      "I called people at NASA who worked on the satellite data and firefighters out in the field. I wanted to know how well the data represented what they were actually seeing."
     ]
   },
   {
@@ -36,33 +81,38 @@
       "A real-time JavaScript simulation of epidemic spreading on a network.",
       "Built to provide intuition for spreading in constrained environments.",
       "All parameters related to spread are tunable."
-    ]
+    ],
+    "group": "Visualization"
   },
   {
     "title": "DataDrivenCV package",
     "category": "R package",
     "caption": "The package logo: data flowing into a CV.",
-    "link": "http://nickstrayer.me/datadrivencv/",
+    "link": "https://nickstrayer.me/datadrivencv/",
     "photo": "https://nickstrayer.me/datadrivencv/reference/figures/logo.svg",
     "github": "https://github.com/nstrayer/datadrivencv",
     "description": [
       "An R package for building a CV or resume from a spreadsheet of information.",
       "Built around the [pagedown](https://pagedown.rbind.io/) package in R.",
       "The framework the package supplies is entirely self-sufficient, so users are not dependent on package version changes."
-    ]
+    ],
+    "group": "Software"
   },
   {
     "title": "PheWAS-ME",
     "category": "Shiny app",
     "caption": "Linked Manhattan plot, upset plot, and network views.",
-    "link": "https://prod.tbilab.org/phewas_me_info/",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/33051675/",
     "photo": "/projectPics/phewasMe.jpeg",
     "github": "https://github.com/tbilab/meToolkit",
     "description": [
       "Shiny app for exploring results of Phenome-Wide Association Studies (PheWAS).",
       "Allows users to look directly at individual data-generating results to identify spurious or novel associations.",
       "Built as an R package framework, allowing modular construction of apps based on a project’s needs."
-    ]
+    ],
+    "group": "Research",
+    "id": "phewas",
+    "linkLabel": "Read the paper"
   },
   {
     "title": "t-SNE explained in plain JavaScript",
@@ -74,7 +124,8 @@
     "description": [
       "Full implementation and explanation of the t-SNE visualization algorithm.",
       "Featured in the “Explorables” section of Observable."
-    ]
+    ],
+    "group": "Teaching"
   },
   {
     "title": "JavaScript statistics snippets",
@@ -86,33 +137,36 @@
     "description": [
       "A series of small, self-contained functions for doing statistical computation in JavaScript.",
       "Functions are optimized for speed along with legibility."
-    ]
+    ],
+    "group": "Software"
   },
   {
     "title": "Shinysense",
     "category": "R package",
     "caption": "Swiping to rate a stats quote in a Shiny app.",
-    "link": "https://github.com/nstrayer/shinysense",
+    "link": "",
     "photo": "/projectPics/shinysense.gif",
     "github": "https://github.com/nstrayer/shinysense/",
     "description": [
       "A set of Shiny modules for letting Shiny sense the world around it.",
-      "Currently has touch, sound, motion, and vision “senses.”",
+      "Has touch, sound, motion, and vision “senses.”",
       "Bundled into an R package."
-    ]
+    ],
+    "group": "Software"
   },
   {
     "title": "What are p-values, really?",
     "category": "Explainer",
     "caption": "Heads and tails tallied across repeated coin flips.",
-    "link": "http://nickstrayer.me/pValueExplainer/",
+    "link": "https://nickstrayer.me/pValueExplainer/",
     "photo": "/projectPics/pvalues.png",
     "github": "https://github.com/nstrayer/pValueExplainer/",
     "description": [
       "A resource for explaining what statistical significance really means.",
       "Storified to try and make it memorable.",
       "Takes the form of a reproducible R Markdown document so others can recreate it."
-    ]
+    ],
+    "group": "Teaching"
   },
   {
     "title": "Data visualization best practices in R",
@@ -125,55 +179,59 @@
       "Intermediate level course exploring visualization best practices in R.",
       "Uses ggplot2 and the tidyverse packages.",
       "See the story [A Multimillion-Dollar Startup Hid A Sexual Harassment Incident By Its CEO](https://www.buzzfeednews.com/article/daveyalba/datacamp-sexual-harassment-metoo-tech-startup) for information on why I no longer actively promote this course."
-    ]
+    ],
+    "group": "Teaching"
   },
   {
     "title": "Making nice-looking websites using R Markdown",
     "category": "Tutorial · Vanderbilt",
     "caption": "The About Me page of a sample R Markdown site.",
-    "link": "http://nickstrayer.me/RMarkdown_Sites_tutorial/",
+    "link": "https://nickstrayer.me/RMarkdown_Sites_tutorial/",
     "photo": "/projectPics/markdown_sites.png",
     "github": "https://github.com/nstrayer/RMarkdown_Sites_tutorial",
     "description": [
       "A walkthrough from start to finish of making a website using R Markdown and hosting it on GitHub.",
       "Made in collaboration with <a href='http://www.lucymcgowan.com/'>Lucy McGowan</a>.",
       "Presented at the statistical computing workshop for Vanderbilt Medical Center.",
-      "See a sample site <a href='http://nickstrayer.me/personal_site/'>here</a>."
-    ]
+      "See a sample site <a href='https://nickstrayer.me/personal_site/'>here</a>."
+    ],
+    "group": "Teaching"
   },
   {
     "title": "Conditional survival curves on truncated survival data",
     "category": "Interactive explainer · bl.ocks.org",
     "caption": "Subjects’ follow-up times, staggered by age of entry.",
-    "link": "http://bl.ocks.org/nstrayer/4e613a109707f0487da87300097ca502",
+    "link": "",
     "photo": "/projectPics/survival_curve.png",
     "github": "https://gist.github.com/nstrayer/4e613a109707f0487da87300097ca502",
     "description": [
       "A visual exploration of Kaplan-Meier survival curves on left-truncated survival data.",
-      "Drag the conditional slider to see how the survival curve changes depending on the age of entry.",
+      "The slider showed how the survival curve changed with age at entry.",
       "All logic for the K-M curve is written from scratch in JavaScript and is much more performant than the <code>survival</code> package in R.",
       "For more on the algorithm that generates a K-M curve, see <a href='https://en.wikipedia.org/wiki/Kaplan%E2%80%93Meier_estimator'>the Wikipedia page</a>."
-    ]
+    ],
+    "group": "Teaching"
   },
   {
     "title": "Reusable statistics plots in D3",
     "category": "JavaScript library · bl.ocks.org",
     "caption": "Reusable dotplots comparing birds and mammals.",
-    "link": "http://bl.ocks.org/nstrayer/37a503dd1db369a8f7e3ce21757e19ee",
+    "link": "https://gist.github.com/nstrayer/37a503dd1db369a8f7e3ce21757e19ee",
     "photo": "/projectPics/reusableCharts.png",
     "github": "https://github.com/nstrayer/d3Stats",
     "description": [
-      "Also see my <a href='http://bl.ocks.org/nstrayer/776ca46537c557e59b994aa439fdb26c'>histogram</a> made in the same way.",
+      "Also see my <a href='https://gist.github.com/nstrayer/776ca46537c557e59b994aa439fdb26c'>histogram</a> made in the same way.",
       "My first attempts at making a D3 library.",
-      "Ultimately will be tied with a companion R app for interactive visualization for statisticians.",
-      "Uses the <a href='http://ejb.github.io/2016/05/23/a-better-way-to-structure-d3-code.html'>reusable D3 structure</a> proposed by <a href='https://twitter.com/elliot_bentley'>Elliot Bentley</a>."
-    ]
+      "Uses the reusable D3 structure proposed by <a href='https://twitter.com/elliot_bentley'>Elliot Bentley</a>."
+    ],
+    "group": "Software",
+    "linkLabel": "Dotplot code"
   },
   {
     "title": "What’s in season?",
     "category": "Visualization",
     "caption": "A month-by-month season wheel over a map of Alaska.",
-    "link": "http://nickstrayer.me/growingSeasons",
+    "link": "https://nickstrayer.me/growingSeasons",
     "photo": "/projectPics/growingSeasons.png",
     "github": "https://github.com/nstrayer/growingSeasons",
     "description": [
@@ -181,26 +239,28 @@
       "Data scraped from <a href='http://www.sustainabletable.org/seasonalfoodguide/'>here</a> using Python.",
       "Allows the user to select different in-season ingredients and search for recipes containing them.",
       "Notebooks for scraping are in the GitHub repo."
-    ]
+    ],
+    "group": "Visualization"
   },
   {
     "title": "Data visualization in R",
     "category": "Workshop · Vanderbilt",
     "caption": "A spaghetti plot of 26 overlapping lines.",
-    "link": "http://nickstrayer.me/visualization_in_r/",
+    "link": "https://nickstrayer.me/visualization_in_r/",
     "photo": "/projectPics/rVisualization.png",
     "github": "https://github.com/nstrayer/visualization_in_r",
     "description": [
       "R Markdown document for a statistical computing workshop I gave at Vanderbilt.",
       "A brief overview of some common visualization mistakes and code to fix them in ggplot.",
       "Provides an overview of some newer visualization tools."
-    ]
+    ],
+    "group": "Teaching"
   },
   {
     "title": "Binomially distributed fun!",
     "category": "Interactive explainer",
     "caption": "Successes and failures with a 95% confidence interval.",
-    "link": "http://nickstrayer.me/binomialFun/",
+    "link": "https://nickstrayer.me/binomialFun/",
     "photo": "/projectPics/binomial.png",
     "github": "https://github.com/nstrayer/binomialFun",
     "description": [
@@ -208,91 +268,96 @@
       "Allows the user to toggle the parameters of the Bernoulli and generate samples.",
       "Calculates and displays a 95% confidence interval and Wilson hypothesis test based upon the generated data.",
       "All statistics functions are written from scratch in vanilla JavaScript."
-    ]
+    ],
+    "group": "Teaching"
   },
   {
     "title": "The likelihood function",
     "category": "Interactive explainer",
     "caption": "A binomial likelihood with 1/8 and 1/16 support intervals.",
-    "link": "http://nickstrayer.me/likelihood",
+    "link": "https://nickstrayer.me/likelihood",
     "photo": "/projectPics/likelihood.png",
     "github": "https://github.com/nstrayer/likelihood",
     "description": [
       "An interactive exploration of the likelihood function.",
       "Visually explains the concepts of support intervals and likelihood ratios.",
       "Allows the user to input their own data for creating figures for reports/presentations."
-    ]
+    ],
+    "group": "Teaching"
   },
   {
     "title": "Confidence intervals explained",
     "category": "Interactive explainer",
     "caption": "Repeated intervals, with misses highlighted in red.",
-    "link": "http://nickstrayer.me/binomialFun/confidenceIntervals",
+    "link": "https://nickstrayer.me/binomialFun/confidenceIntervals",
     "photo": "/projectPics/confidenceIntervals.png",
     "github": "https://github.com/nstrayer/binomialFun",
     "description": [
       "Allows the user to explore what a frequentist confidence interval truly is.",
       "To many people, including the scientists who use them, the behavior of confidence intervals is confusing.",
       "All statistics functions are written in base JavaScript. See the GitHub repo for code."
-    ]
+    ],
+    "group": "Teaching"
   },
   {
     "title": "Probability integral transformations",
     "category": "Interactive explainer",
     "caption": "Normal samples mapped through the normal CDF.",
-    "link": "http://nickstrayer.me/distributionTransforms/",
+    "link": "https://nickstrayer.me/distributionTransforms/",
     "photo": "/projectPics/integralTransform.png",
     "github": "https://github.com/nstrayer/distributionTransforms",
     "description": [
       "Made in an effort to visualize what happens when you transform a probability distribution with a function.",
       "Uses the normal distribution transformed by the normal CDF, resulting in a uniform distribution. See <a href='https://en.wikipedia.org/wiki/Probability_integral_transform'>here</a> for more info.",
       "Inspired by my course work in probability at Vanderbilt."
-    ]
+    ],
+    "group": "Teaching"
   },
   {
     "title": "Where are wildfires burning?",
     "category": "Visualization",
     "caption": "Fire detections across the Pacific Northwest.",
-    "link": "http://nickstrayer.me/wildfires/",
+    "link": "",
     "photo": "/projectPics/wildfires.png",
     "github": "https://github.com/nstrayer/wildfires",
     "description": [
-      "Uses open data from NASA satellites on global temperature anomalies.",
-      "Fresh data is downloaded every day and pushed to the static page via shell scripts, avoiding the need for servers.",
-      "<a href='https://firms.modaps.eosdis.nasa.gov/active_fire/text/USA_contiguous_and_Hawaii_48h.csv'>Data source</a>."
-    ]
+      "I mapped NASA satellite fire detections across the Pacific Northwest. Shell scripts downloaded new data and updated the static site each day. The feed is no longer available."
+    ],
+    "group": "Visualization"
   },
   {
     "title": "Interactive Manhattan plot R package",
     "category": "R package",
     "caption": "A Manhattan plot with a significance threshold line.",
-    "link": "http://nickstrayer.me/D3ManhattanPlots/",
+    "link": "https://nickstrayer.me/D3ManhattanPlots/",
     "photo": "/projectPics/d3Manhattan.png",
     "github": "https://github.com/nstrayer/D3ManhattanPlots",
     "description": [
       "An R package to generate interactive and embeddable Manhattan plots for genome-wide association studies.",
       "Binds R and JavaScript + D3 using the <a href='http://www.htmlwidgets.org/' target='_blank'>htmlwidgets</a> package."
-    ]
+    ],
+    "group": "Research"
   },
   {
     "title": "State farmers market profiles",
     "category": "Visualization",
     "caption": "Parallel coordinates tracing states across three metrics.",
-    "link": "http://nickstrayer.me/marketStory/",
+    "link": "https://nickstrayer.me/marketStory/",
     "photo": "/marketStory.png",
     "github": "https://github.com/nstrayer/marketStory",
     "description": [
-      "Companion visualization to <a href='http://nickstrayer.me/farmersMarkets/' target='_blank'>What do farmers markets sell?</a>",
+      "Companion visualization to <a href='https://nickstrayer.me/farmersMarkets/' target='_blank'>What do farmers markets sell?</a>",
       "Explore different states’ paths through different metrics relating to farmers markets.",
       "Uses an equal-sized states map as a menu to reduce bias associated with normal projections.",
-      "Data courtesy of <a href='http://catalog.data.gov/dataset/farmers-markets-geographic-data' target='_blank'>Data.gov</a>."
-    ]
+      "Data courtesy of Data.gov."
+    ],
+    "group": "Visualization"
   },
   {
     "title": "What do farmers markets sell?",
     "category": "Visualization",
     "caption": "More than eight thousand farmers markets on one map.",
-    "link": "http://nickstrayer.me/farmersMarkets/",
+    "link": "https://nickstrayer.me/farmersMarkets/",
     "photo": "/farmersMarkets.png",
     "github": "https://github.com/nstrayer/farmersMarkets",
     "description": [
@@ -300,28 +365,30 @@
       "Assemble different combinations of goods to explore regional trends.",
       "Dynamic layout adjusts to mobile or desktop views.",
       "Be patient with it: more than eight thousand points are being drawn to the screen, which will bog down older phones and computers.",
-      "Data courtesy of <a href='http://catalog.data.gov/dataset/farmers-markets-geographic-data' target='_blank'>Data.gov</a>."
-    ]
+      "Data courtesy of Data.gov."
+    ],
+    "group": "Visualization"
   },
   {
     "title": "Interactive Manhattan plot viewer",
     "category": "Visualization",
     "caption": "A bar-style Manhattan plot of SNP associations.",
-    "link": "http://www.uvm.edu/~nstrayer/manhattanPlots",
+    "link": "",
     "photo": "/projectPics/manhattanPlots.png",
-    "github": "https://github.com/nstrayer/manhattanPlots",
+    "github": "",
     "description": [
       "Developed as an experiment in exploratory data visualization.",
-      "Select different controls for comparison, e.g. non-dominant arm growth, to see linked SNPs.",
+      "The controls let visitors compare linked SNPs across traits such as non-dominant arm growth.",
       "A Manhattan plot is a commonly used tool in assessing genetic roots for traits.",
       "Uses data from the FAMuSS study (<a href='http://isites.harvard.edu/fs/docs/icb.topic1388631.files/thompson_FAMuSS.pdf' target='_blank'>Thompson et al. 2004</a>)."
-    ]
+    ],
+    "group": "Research"
   },
   {
     "title": "Learn ASL numbers with Leap Motion",
     "category": "Leap Motion app · University of Vermont",
     "caption": "The app cheering on a correct sign for two.",
-    "link": "http://www.uvm.edu/~nstrayer/signLanguage",
+    "link": "",
     "photo": "/projectPics/signLanguage.jpg",
     "github": "https://github.com/nstrayer/cs228/tree/master/final",
     "description": [
@@ -329,77 +396,85 @@
       "Teaches numbers 0–9 in American Sign Language.",
       "Utilizes three.js and WebGL for rendering.",
       "Built to exploit multiple HCI and cognitive psychology theories (e.g. object consistency and the generation effect) in order to maximize the learning experience."
-    ]
+    ],
+    "group": "Software"
   },
   {
     "title": "Experimental Leap Motion + D3.js project",
     "category": "Leap Motion app",
     "caption": "A hand waving over a Leap Motion, mirrored on screen.",
-    "link": "http://www.uvm.edu/~nstrayer/leapD3",
+    "link": "",
     "photo": "/projectPics/leap.jpg",
     "github": "https://github.com/nstrayer/leapD3",
     "description": [
       "Wave your hands around and watch D3.js mirror you!",
       "Requires a Leap Motion device.",
-      "In the future I plan on implementing ways to interact with D3 visualizations by recognizing gestures using machine learning algorithms.",
+      "I wanted to explore using machine learning to recognize gestures and interact with D3 visualizations.",
       "<a href='https://www.youtube.com/watch?v=yttEEA-Gd2A'>Video of it in action</a> for if you don’t have a Leap.",
       "<strong>Note:</strong> When using, start by waving your hands around above the Leap Motion device and watch it calibrate!"
-    ]
+    ],
+    "group": "Software"
   },
   {
     "title": "Polio’s impact on the United States",
     "category": "Class project · University of Vermont",
     "caption": "Polio counts by state for 1931.",
-    "link": "http://www.uvm.edu/~nstrayer/histOfPolio",
+    "link": "",
     "photo": "/projectPics/polioHist.jpg",
     "github": "https://github.com/nstrayer/math295",
     "description": [
       "A project for <a href='http://bagrow.com/ds2/' target='_blank'>Data Science 2</a> (Math 295) taught by <a href='http://bagrow.com'>Professor James Bagrow</a> at the University of Vermont.",
       "<a href='http://nbviewer.ipython.org/github/nstrayer/math295/blob/master/HW01/work/hw01.ipynb' target='_blank'>IPython notebook</a> and data files are available on my <a href='https://github.com/nstrayer/math295' target='_blank'>GitHub</a>."
-    ]
+    ],
+    "group": "Visualization"
   },
   {
     "title": "LabInTheWild interactive visualization",
     "category": "Visualization · University of Michigan",
     "caption": "Five countries ordered by their average scores.",
-    "link": "http://www.labinthewild.org/studies/visualization/",
+    "link": "https://www.labinthewild.org/studies/visualization/",
     "photo": "/projectPics/labInTheWild.jpg",
     "github": "",
     "description": [
       "A visualization developed for LabInTheWild at the University of Michigan to help participants place themselves among differing demographics."
-    ]
+    ],
+    "group": "Research",
+    "id": "lab"
   },
   {
     "title": "Alternative energy filling stations in the U.S.",
     "category": "Visualization",
     "caption": "Hexbinned alternative energy stations across the U.S.",
-    "link": "http://www.uvm.edu/~nstrayer/fillingStations",
+    "link": "",
     "photo": "/projectPics/fillingStations.jpg",
     "github": "https://github.com/nstrayer/hexbinFillingStations",
     "description": [
       "Using d3.hexbin, I took 18k+ data points and binned them to help explore geographic trends in alternative energy filling stations."
-    ]
+    ],
+    "group": "Visualization"
   },
   {
     "title": "Marvel vs. DC in the theater",
     "category": "Visualization",
     "caption": "Marvel films in red and DC films in blue, ranked.",
-    "link": "http://www.uvm.edu/~nstrayer/superHeroes",
+    "link": "",
     "photo": "/projectPics/superHeroes.jpg",
     "github": "https://github.com/nstrayer/superheroes",
     "description": [
       "I extracted data from The Verge article <a href='http://www.theverge.com/2014/8/22/6056617/marvels-movie-business-is-crushing-dcs-and-its-not-close' target='_blank'>“Marvel’s movie business is crushing DC’s and it’s not close.”</a>"
-    ]
+    ],
+    "group": "Visualization"
   },
   {
     "title": "Where does California get its energy?",
     "category": "Visualization",
     "caption": "Power plants across California, colored by source.",
-    "link": "http://www.uvm.edu/~nstrayer/powerVis",
+    "link": "",
     "photo": "/projectPics/CAPower.jpg",
     "github": "https://github.com/nstrayer/caPowerViz",
     "description": [
       "A visualization that explores how electricity is generated in the state of California. Data was cleaned using Python and then the visualization was generated using D3.js."
-    ]
+    ],
+    "group": "Visualization"
   }
 ]

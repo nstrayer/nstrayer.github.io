@@ -1,58 +1,50 @@
 ---
 import { PROJECTS } from '../data/projects';
 import ProjectCard from './ProjectCard.astro';
-import Section from './Section.astro';
-import SectionTitle from './SectionTitle.astro';
 
-const INITIAL_PROJECT_COUNT = 6;
-const selectedProjects = PROJECTS.slice(0, INITIAL_PROJECT_COUNT);
-const moreProjects = PROJECTS.slice(INITIAL_PROJECT_COUNT);
+const groups = ['All', ...new Set(PROJECTS.map(project => project.group))];
 ---
-
-<Section id="projects">
-  <SectionTitle>Selected work</SectionTitle>
-  <div class="project-list">
-    {selectedProjects.map(project => <ProjectCard {...project} />)}
+<div id="filters" hidden>
+  <div role="group" aria-label="Filter projects">
+    {groups.map(group => <button type="button" aria-pressed={group === 'All' ? 'true' : 'false'} data-filter={group}>{group}</button>)}
   </div>
-  {moreProjects.length > 0 && (
-    <details class="more-projects">
-      <summary class="text-link">
-        <span class="when-closed">More projects <span aria-hidden="true">↓</span></span>
-        <span class="when-open">Fewer projects <span aria-hidden="true">↑</span></span>
-      </summary>
-      <div class="project-list additional-projects">
-        {moreProjects.map(project => <ProjectCard {...project} />)}
-      </div>
-      <button type="button" class="text-link close-projects" hidden>
-        Fewer projects <span aria-hidden="true">↑</span>
-      </button>
-    </details>
-  )}
-</Section>
-
+  <span role="status">{PROJECTS.length} projects</span>
+</div>
+<div class="project-list">
+  {PROJECTS.map(project => <ProjectCard {...project} />)}
+</div>
 <script>
-  // The summary sits above the expanded list, so a second toggle at the end closes it
-  // and returns the reader to where the list opened.
-  const details = document.querySelector<HTMLDetailsElement>('.more-projects');
-  const close = details?.querySelector<HTMLButtonElement>('.close-projects');
-  if (details && close) {
-    close.hidden = false;
-    close.addEventListener('click', () => {
-      details.open = false;
-      details.querySelector('summary')?.scrollIntoView({ block: 'center', behavior: 'instant' });
-      details.querySelector('summary')?.focus();
-    });
+  const filters = document.querySelector<HTMLElement>('#filters')!;
+  const buttons = filters.querySelectorAll('button');
+  const projects = document.querySelectorAll<HTMLElement>('.project-list article');
+  for (const button of buttons) {
+    button.onclick = () => {
+      const filter = button.dataset.filter;
+      for (const option of buttons) option.setAttribute('aria-pressed', String(option === button));
+      let count = 0;
+      for (const project of projects) {
+        project.hidden = filter !== 'All' && project.dataset.group !== filter;
+        if (!project.hidden) count++;
+      }
+      filters.querySelector('[role=status]')!.textContent = `${count} projects`;
+    };
   }
+  // A fragment change can point to a card hidden by a previous filter.
+  window.addEventListener('hashchange', () => {
+    const target = document.getElementById(location.hash.slice(1));
+    if (target?.matches('.project-list article[hidden]')) {
+      filters.querySelector<HTMLButtonElement>('[data-filter="All"]')!.click();
+      target.scrollIntoView();
+    }
+  });
+  filters.hidden = false;
 </script>
-
 <style>
-  .project-list { display: grid; gap: 1.75rem; }
-  .more-projects { margin-top: 2rem; }
-  summary { width: fit-content; cursor: pointer; list-style: none; }
-  summary::-webkit-details-marker { display: none; }
-  .when-open, details[open] .when-closed { display: none; }
-  details[open] .when-open { display: inline; }
-  .additional-projects { margin-top: 1.75rem; border-top: 1px solid var(--rule-faint); padding-top: 1.75rem; }
-  .close-projects { display: block; margin-top: 2rem; cursor: pointer; }
-  .close-projects[hidden] { display: none; }
+  #filters:not([hidden]), [role=group] { display:flex; align-items:center; flex-wrap:wrap; gap:.5rem; }
+  #filters { margin-top:1rem; justify-content:space-between; color:var(--muted-foreground); font-size:var(--text-small); }
+  button { cursor:pointer; padding:.5rem .85rem; border:1px solid var(--rule); }
+  button[aria-pressed=true] { background:var(--foreground); color:var(--background); }
+  button:hover { border-color:currentColor; }
+  button:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+  .project-list { margin-top:2rem; display:grid; gap:1.75rem; }
 </style>

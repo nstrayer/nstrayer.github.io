@@ -12,11 +12,17 @@ const posts = (await getCollection('posts', ({ data }) => !data.draft))
 <Section id="posts">
   <div class="posts-column">
     <div class="posts-heading">
-      <SectionTitle>Posts</SectionTitle>
+      <SectionTitle>Writing</SectionTitle>
       <a class="all-posts text-link" href="/posts/">View all posts <span aria-hidden="true">→</span></a>
     </div>
-    <p class="intro">Short notes on software, data, visualization, and things learned along the way.</p>
+
     <PostList posts={posts} />
+    <h3>From <a href="https://livefreeordichotomize.com/">Live Free or Dichotomize</a></h3>
+    <ul>
+      <li>2019 <a href="https://livefreeordichotomize.com/posts/2019-06-04-using-awk-and-r-to-parse-25tb/index.html">Using AWK and R to Parse 25 TB</a></li>
+      <li>2017 <a href="https://livefreeordichotomize.com/posts/2017-10-14-mcmc-explainer/index.html">MCMC and the case of the spilled seeds</a></li>
+      <li>2017 <a href="https://livefreeordichotomize.com/posts/2017-09-24-simulated-annealing/index.html">The traveling metallurgist</a></li>
+    </ul>
   </div>
 </Section>
 
@@ -38,11 +44,9 @@ const posts = (await getCollection('posts', ({ data }) => !data.draft))
 
   .posts-heading :global(.section-title) { margin-bottom: 0; }
 
-  .intro {
-    max-width: 65ch;
-    margin: 0 0 2rem;
-    color: var(--muted-foreground);
-  }
+  h3 { margin-block:1rem .75rem; font-size:var(--text-h3); }
+  h3 a { text-decoration:underline; text-decoration-color:var(--rule); text-underline-offset:.2em; }
+  li { display:grid; grid-template-columns:5rem 1fr; padding-block:.65rem; border-top:1px solid var(--rule-faint); }
 
   .all-posts {
     white-space: nowrap;

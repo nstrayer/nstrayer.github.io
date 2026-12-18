@@ -1,54 +1,37 @@
 ---
-import Navigation from './Navigation.astro';
+import Network from './Network.astro';
 ---
-
 <section id="hero" class="page-width" aria-labelledby="intro-heading">
-  <div class="hero-grid">
-    <div class="hero-content">
-      <h1 id="intro-heading" class="ink-heading">I build tools for<br />working with data.</h1>
-      <p class="hero-description">
-        I am a principal software engineer at Posit, building AI-assisted tools for data science.
-      </p>
+  <div>
+    <h1 id="intro-heading" class="ink-heading">I like helping people understand complex things.</h1>
+    <p>While working on my PhD in biostatistics, reporting at The New York Times, and most recently building software as a principal engineer at Posit, I’ve always striven to help people take complicated problems and understand them thoroughly.</p>
+    <div class="link-row">
+      <a class="text-link" href="#projects">Selected work ↓</a>
+      <a class="text-link" href="/Nick-Strayer-Resume.pdf">Résumé ↗</a>
     </div>
-    <aside class="hero-aside">
-      <Navigation />
-    </aside>
   </div>
+  <Network />
 </section>
-
 <style>
   #hero {
-    flex: 1;
     display: grid;
+    grid-template-columns: 1fr 1.08fr;
+    gap: 6%;
     align-items: center;
+    align-content: center;
+    /* Leave room for the header and the start of Selected work. */
+    min-height: calc(100vh - 12rem);
+    min-height: calc(100svh - 12rem);
+    padding-block: 3rem 5rem;
   }
-  .hero-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 3fr) minmax(11rem, 1fr);
-    gap: clamp(2rem, 5vw, 4rem);
-    /* Extra room below lifts the intro to the page's optical center, a little above
-       the geometric middle of the space under the header. */
-    padding-block: 3rem calc(3.5rem + 8vh);
+  h1 { font-size: clamp(2.4rem, 4.2vw, 3.5rem); line-height: 1.1; letter-spacing: -.045em; }
+  p { margin-block: 1.6rem 1.25rem; font-size: clamp(1rem, 1.5vw, 1.125rem); line-height: 1.6; }
+  .text-link { text-decoration-color: var(--rule); font-size: .94rem; }
+  @media (max-width: 740px) {
+    #hero { grid-template-columns: 1fr; gap: 2rem; padding-block: 2.5rem; }
+    p { margin-block: 1.2rem .75rem; }
   }
-  h1 {
-    width: fit-content;
-    max-width: 100%;
-    font-size: var(--text-display);
-    line-height: 1.12;
-    letter-spacing: -0.025em;
-  }
-  .hero-description {
-    max-width: 54ch;
-    margin-top: 1.5rem;
-    font-size: var(--text-large);
-  }
-  .hero-aside { border-left: 1px solid var(--rule); padding-left: 1.5rem; }
-  @media (max-width: 700px) {
-    .hero-grid { grid-template-columns: 1fr; gap: 1.75rem; padding-block: 2rem calc(2.75rem + 8vh); }
-    .hero-aside { border-left: 0; border-top: 1px solid var(--rule); padding: 1.25rem 0 0; }
-    /* The contents ribbon replaces this list wherever it can open. */
-    @supports selector(:popover-open) {
-      .hero-aside { display: none; }
-    }
+  @media print {
+    #hero { min-height: auto; padding-block: 2rem; }
   }
 </style>

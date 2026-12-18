@@ -1,0 +1,73 @@
+---
+import { Image } from 'astro:assets';
+import migration from '../assets/nyt/student-migration.png';
+import fires from '../assets/nyt/wildfire-map.png';
+import trend from '../assets/nyt/wildfire-size.png';
+
+// Frame the original screenshots in source pixels. Keep legends, annotations and source notes.
+const graphics = {
+  migration: {
+    src: migration, x: 0, y: 50, width: 1880, height: 1348,
+    label: 'The Great Student Migration',
+    alt: 'In 2014 more than 17,000 California residents left the state for other public universities. Arrows show flows of at least 500 students.',
+  },
+  fires: {
+    src: fires, x: 130, y: 32, width: 1480, height: 1240,
+    label: 'Wildfire locations',
+    alt: 'Locations of large wildfires in the western United States through August 17, 2016, including the Anderson Creek and Blue Cut fires.',
+  },
+  trend: {
+    src: trend, x: 128, y: 78, width: 1240, height: 978,
+    label: 'Average wildfire size',
+    alt: 'The 10-year rolling average of wildfire size rose from under 25 acres in the early 1980s to over 90 acres in 2015.',
+  },
+};
+interface Props { graphic: keyof typeof graphics }
+const { graphic } = Astro.props;
+const { src, x, y, width, height, label, alt } = graphics[graphic];
+const frame = {
+  '--ratio': width / height,
+  '--width': src.width / width * 100 + '%',
+  '--left': -x / width * 100 + '%',
+  '--top': -y / height * 100 + '%',
+};
+const id = 'enlarge-' + graphic;
+---
+<div class="graphic" style={frame}>
+  <button class="frame" popovertarget={id} aria-label={`Enlarge ${label}`} title={`Enlarge ${label}`}>
+    <Image src={src} alt={alt} widths={[320, 640, 960]} sizes="(max-width: 740px) 85vw, 18rem" quality={90} class:list={[graphic]} />
+  </button>
+  <div popover id={id} role="dialog" aria-label={label}>
+    <div class="toolbar">
+      <span>The New York Times · 2016</span>
+      <button popovertarget={id} popovertargetaction="hide" autofocus>Close ×</button>
+    </div>
+    <div class="detail" tabindex="0" role="region" aria-label={label}>
+      <div class="frame">
+        <Image src={src} alt={alt} format="png" loading="lazy" class:list={[graphic]} />
+      </div>
+    </div>
+  </div>
+</div>
+<style>
+  .graphic { max-width:100%; }
+  .graphic + .graphic { margin-top:1.25rem; }
+  .frame { display:block; position:relative; overflow:hidden; width:100%; aspect-ratio:var(--ratio); }
+  .frame img { position:absolute; top:var(--top); left:var(--left); width:var(--width); max-width:none; height:auto; }
+  /* Only the article's next-slide tab intrudes into the right margin. */
+  .frame .migration { clip-path:polygon(0 0,100% 0,100% 34%,99% 34%,99% 47%,100% 47%,100% 100%,0 100%); }
+  button.frame { cursor:zoom-in; }
+  button:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+  [popover] {
+    margin:auto;
+    width:min(96vw, max(52rem, calc((94dvh - 3.5rem) * var(--ratio))), 78rem);
+    background:white;
+    color:var(--foreground);
+    padding:.5rem;
+  }
+  [popover]::backdrop { background:rgb(17 36 48 / 75%); }
+  .detail { overflow:auto; max-height:calc(94dvh - 4rem); }
+  .detail .frame { min-width:50rem; }
+  .toolbar { display:flex; justify-content:space-between; align-items:center; font-size:var(--text-small); }
+  .toolbar button { padding:.5rem; cursor:pointer; font-weight:600; }
+</style>

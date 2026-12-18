@@ -1,0 +1,99 @@
+---
+import { interests, connections } from '../data/network';
+
+
+const topicY = (index: number) => 67 + index * 204 / Math.max(1, interests.length - 1);
+const projectY = (index: number) => 49 + index * 240 / Math.max(1, connections.length - 1);
+const edges = connections.flatMap(({ project, topics }, index) =>
+  topics.map(topic => ({
+    project, topic, start: topicY(interests.indexOf(topic)), end: projectY(index),
+  }))
+);
+const nodes = [
+  ...interests.map((name, i) => ({ name, href: undefined, y: topicY(i) })),
+  ...connections.map(({ project: name, id }, i) => ({ name, href: `/projects/#${id}`, y: projectY(i) })),
+];
+---
+<svg id="network" viewBox="0 0 495 310" role="group" aria-label="Connections between interests and projects">
+  <text class="label" x="135" y="14" text-anchor="end">INTERESTS</text>
+  <text class="label" x="327" y="14">PROJECTS</text>
+  {edges.map(({ topic, project, start, end }) => (
+    <path data-topic={topic} data-project={project} d={`M151 ${start} C222 ${start} 238 ${end} 312 ${end}`} />
+  ))}
+  {nodes.map(({ name, href, y }) => {
+    const left = !href;
+    const Node = left ? 'g' : 'a';
+    const neighbors = edges.filter(e => (left ? e.topic : e.project) === name)
+      .map(e => left ? e.project : e.topic);
+    return (
+      <Node href={href} data-node={name} transform={`translate(${left ? 151 : 312} ${y})`}
+        aria-label={`${name} connections: ${neighbors.join(', ')}`}>
+        <rect x={left ? -151 : -12} y="-22" width={left ? 163 : 195} height="44" fill="transparent" />
+        <text x={left ? -16 : 15} y="5" text-anchor={left ? 'end' : 'start'}>{name}</text>
+        <circle r="5.5" class:list={{ interest: left }} />
+      </Node>
+    );
+  })}
+</svg>
+<script>
+  const network = document.querySelector<SVGSVGElement>('#network')!;
+  const nodes = network.querySelectorAll<SVGGElement | SVGAElement>('[data-node]');
+  const edges = network.querySelectorAll<SVGPathElement>('path');
+  let selected: string | undefined;
+
+  function highlight(name?: string) {
+    const active = new Set<string>();
+    for (const edge of edges) {
+      const { topic, project } = edge.dataset;
+      const hit = !!name && (topic === name || project === name);
+      edge.classList.toggle('active', hit);
+      edge.classList.toggle('muted', !!name && !hit);
+      if (hit) active.add(topic!).add(project!);
+    }
+    for (const node of nodes) {
+      node.classList.toggle('active', active.has(node.dataset.node!));
+      if (node.matches('g')) node.setAttribute('aria-pressed', String(node.dataset.node === selected));
+    }
+  }
+
+  for (const node of nodes) {
+    const name = node.dataset.node;
+    node.onmouseenter = node.onfocus = () => highlight(name);
+    node.onmouseleave = node.onblur = () => highlight(selected);
+    if (node.matches('a')) continue;
+    node.setAttribute('role', 'button');
+    node.setAttribute('tabindex', '0');
+    node.setAttribute('aria-pressed', 'false');
+    const toggle = () => {
+      selected = selected === name ? undefined : name;
+      highlight(selected);
+    };
+    node.onclick = toggle;
+    node.onkeydown = event => {
+      if (event.key === ' ' || event.key === 'Enter') {
+        event.preventDefault();
+        toggle();
+      } else if (event.key === 'Escape') {
+        selected = undefined;
+        highlight();
+      }
+    };
+  }
+</script>
+<style>
+  svg { width:100%; max-width:34rem; margin:auto; fill:currentColor; overflow:visible; }
+  .label { font-size:12px; letter-spacing:1.5px; }
+  path { stroke:currentColor; stroke-width:1.5; fill:none; opacity:.25; }
+  path.muted { opacity:.08; }
+  circle { fill:var(--background); stroke:currentColor; stroke-width:2; }
+  .interest { fill:var(--teal); stroke:var(--teal); }
+  [role=button] { cursor:pointer; }
+  a:hover text, a:focus-visible text { text-decoration:underline; }
+  [data-node]:focus-visible { outline:2px solid currentColor; }
+  .active { fill:var(--accent); font-weight:600; }
+  path.active, .active circle { opacity:1; stroke:var(--accent); stroke-width:2; }
+  path.active { fill:none; }
+  .active circle { fill:var(--accent); }
+  @media (max-width:940px) { [data-node] text { font-size:18px; } }
+  @media (max-width:740px) { svg { max-width:29rem; } }
+</style>

@@ -1,15 +1,10 @@
-// projects.ts
 import projectsData from './projects.json';
 
-export interface Project {
-  title: string;
-  link: string;
-  photo: string | ImageMetadata;  // Updated to support both string and ImageMetadata
-  github: string;
-  description: string[];
-  caption?: string;
-  category?: string;
-}
+export type Project = (typeof projectsData)[number];
+export const PROJECTS = projectsData;
 
-// No need for CSV parsing or transformation - data is already in the correct format
-export const PROJECTS: Project[] = projectsData;
+export function projectById(id: string) {
+  const project = PROJECTS.find(entry => entry.id === id);
+  if (!project) throw new Error(`Missing project: ${id}`);
+  return project;
+}

@@ -1,5 +1,6 @@
 ---
 import { SITE_CONFIG } from '../data/constants';
+import Navigation from '../components/Navigation.astro';
 import Background from '../components/Background.astro';
 import '../styles/global.css';
 
@@ -7,7 +8,9 @@ interface Props {
   title: string;
   description?: string;
 }
-const { title, description = 'Nick Strayer’s personal website and portfolio.' } = Astro.props;
+const { title, description = SITE_CONFIG.description } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const preview = new URL('/portfolio.png', Astro.site);
 ---
 
 <!doctype html>
@@ -19,6 +22,14 @@ const { title, description = 'Nick Strayer’s personal website and portfolio.' 
     <meta name="theme-color" content="#f4f1e9" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="generator" content={Astro.generator} />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content={Astro.url.pathname.startsWith('/posts/') && Astro.url.pathname !== '/posts/' ? 'article' : 'website'} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={preview} />
+    <meta property="og:image:alt" content="Nick Strayer — software engineering, biostatistics and data journalism" />
+    <meta name="twitter:card" content="summary_large_image" />
     <title>{title}</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -27,36 +38,26 @@ const { title, description = 'Nick Strayer’s personal website and portfolio.' 
   <body id="top">
     <a class="skip-link" href="#content">Skip to content</a>
     <Background />
-    <div class:list={['site-opening', { 'site-opening--full': Astro.slots.has('intro') }]}>
-      <header class="site-header page-width">
-        <div class="site-header-inner">
-          <a class="site-name" href="/">{SITE_CONFIG.name}</a>
-          <p class="site-role">{SITE_CONFIG.title}</p>
-        </div>
-      </header>
-      <slot name="intro" />
-    </div>
+    <header class="site-header page-width">
+      <div class="site-header-inner">
+        <a class="site-name" href="/">
+          <span class="site-mark" aria-hidden="true"></span>
+          {SITE_CONFIG.name}
+        </a>
+        <Navigation />
+      </div>
+    </header>
     <slot />
     <footer class="site-footer page-width">
       <div class="site-footer-inner">
         <p>&copy; {new Date().getFullYear()} {SITE_CONFIG.name}</p>
+        <div class="link-row">
+          <a class="text-link" href="/#about">About</a>
+          <a class="text-link" href="/#cv-resume">CV &amp; résumé</a>
+          <a class="text-link" href="/#contact">Contact</a>
+        </div>
         <a class="text-link" href="#top">Back to top <span aria-hidden="true">↑</span></a>
       </div>
     </footer>
   </body>
 </html>
-
-<style>
-  .site-opening--full {
-    display: flex;
-    flex-direction: column;
-    /* Stop short of the full screen so the first section's rule and heading show
-       at the bottom, signalling that the page continues. */
-    min-height: calc(100vh - 6rem);
-    min-height: calc(100svh - 6rem);
-  }
-
-  @media print {
-    .site-opening--full { min-height: auto; }
-  }
-</style>

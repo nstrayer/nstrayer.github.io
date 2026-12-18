@@ -8,10 +8,10 @@ import SectionTitle from './SectionTitle.astro';
   <div class="about-grid">
     <div class="about-copy">
       <p>
-        I am a principal software engineer at <strong>Posit</strong>, where I led development of the Jupyter notebook experience in Positron, a next-generation data science IDE. My career spans multiple disciplines—from being a journalist at the <strong>New York Times</strong> to a data scientist at <strong>Johns Hopkins Data Science Lab</strong> and even a “data artist in residence” at a geospatial visualization startup.
+        I first got interested in data visualization in a data science class taught in Python at the University of Vermont. I found myself spending a lot of time tweaking my plots and making them look nice.
       </p>
       <p>
-        My <strong>Ph.D. from Vanderbilt University</strong> focused on statistical methodologies for network data, deep learning, and data visualization. At the <strong>University of Vermont</strong>, I studied statistics, mathematics, and computer science.
+        When I see a really good data visualization, it makes me curious. It makes me ask questions. I think it’s a more human way of interacting with data.
       </p>
     </div>
     <aside class="about-note">
@@ -24,7 +24,6 @@ import SectionTitle from './SectionTitle.astro';
   .about-grid { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 3rem; }
   .about-copy { max-width: 65ch; }
   .about-copy p + p { margin-top: 1.25rem; }
-  strong { font-weight: 600; }
   .about-note { border-left: 1px solid var(--rule); padding-left: 1.5rem; font-family: 'Bitter', Georgia, serif; font-size: var(--text-small); font-style: italic; color: var(--muted-foreground); }
   @media (max-width: 700px) {
     .about-grid { grid-template-columns: 1fr; gap: 1.5rem; }

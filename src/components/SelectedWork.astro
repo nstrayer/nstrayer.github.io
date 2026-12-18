@@ -1,0 +1,110 @@
+---
+import { Image } from 'astro:assets';
+import positron from '../../public/projectPics/positron.png';
+import lab from '../../public/projectPics/labInTheWild.jpg';
+import StoryGraphic from './StoryGraphic.astro';
+import Section from './Section.astro';
+import SectionTitle from './SectionTitle.astro';
+import { projectById } from '../data/projects';
+
+const shiny = projectById('shiny');
+const timeline = [
+  {
+    date: '2024–26', title: 'Positron notebooks', image: positron,
+    text: 'I led development of the notebook editor from the ground up. I also led the AI integration so agents could edit cells, inspect plots, and see which variables were in scope.',
+    link: 'https://positron.posit.co/release-notes/release-2026-07.html', label: 'Notebook release',
+  },
+  {
+    date: '2023–24', title: shiny.title, image: shiny.photo, text: shiny.description[0],
+    link: shiny.github, label: 'Source code',
+  },
+  {
+    date: 'Undergrad', title: 'LabInTheWild', image: lab,
+    text: 'I learned JavaScript at the University of Michigan building an experiment. We showed people the same data in different ways and asked what they remembered.',
+    link: projectById('lab').link, label: 'The experiment',
+  },
+];
+---
+<Section id="projects">
+  <div class="heading">
+    <SectionTitle>Selected work</SectionTitle>
+    <a class="text-link" href="/projects/">All projects →</a>
+  </div>
+  <div class="features">
+    <article>
+      <img src="/projectPics/braids-diagram.svg" width="490" height="314" alt="Recreation of the Braids example showing fuel economy and car weight by cylinder count" />
+      <p class="category">Software</p>
+      <h3>Braids</h3>
+      <p>I built the first prototype and most of the interface. When you revise a plot with the agent, you can look back through earlier versions without filling your workspace with nearly identical plots.</p>
+      <a class="text-link" href={projectById('braids').link}>Braids guide ↗</a>
+    </article>
+    <article>
+      <img src="/projectPics/patient-diagram.svg" width="306" height="182" title="Illustration using synthetic data" alt="Illustrative network of patients and conditions. One patient connects several clusters." />
+      <p class="category">Research</p>
+      <h3>Patient networks at Vanderbilt</h3>
+      <p>Sometimes a single patient can drive a surprising association in the data. I built interactive networks so researchers could see the individual observations behind the statistics.</p>
+      <a class="text-link" href={projectById('phewas').link}>PheWAS-ME paper ↗</a>
+    </article>
+    <article>
+      <div class="story-image"><StoryGraphic graphic="migration" /></div>
+      <p class="category">Journalism</p>
+      <h3>The New York Times</h3>
+      <p>One of my favorite parts of working at the Times was getting to talk to domain experts. For the wildfire story, I called people at NASA and firefighters in the field to ask how well the satellite data matched what they were seeing.</p>
+      <div class="stories">
+        {['migration', 'wildfires'].map(projectById).map(story => (
+          <a class="text-link" href={story.link}>{story.title} ↗</a>
+        ))}
+      </div>
+    </article>
+  </div>
+</Section>
+<Section id="timeline">
+  <SectionTitle>More from the timeline</SectionTitle>
+  <ol>
+    {timeline.map(item => (
+      <li>
+        <span class="date">{item.date}</span>
+        <h3>{item.title}</h3>
+        <p>{item.text}</p>
+        <a class="text-link" href={item.link}>{item.label} ↗</a>
+        {typeof item.image === 'string'
+          ? <img src={item.image} width="150" height="105" alt="" />
+          : <Image src={item.image} width={300} loading="lazy" alt="" />}
+      </li>
+    ))}
+  </ol>
+</Section>
+<style>
+  .heading { display:flex; align-items:baseline; justify-content:space-between; flex-wrap:wrap; gap:.25rem 1rem; margin-bottom:1.5rem; }
+  .heading :global(h2) { margin-bottom:0; }
+  .features { display:grid; grid-template-columns:repeat(3,1fr); gap:2rem; }
+  article > img, .story-image { width:100%; height:10.5rem; object-fit:contain; margin-bottom:1.25rem; }
+  .story-image { display:grid; align-content:center; max-width:14.64rem; margin-inline:auto; }
+  .stories { display:flex; flex-wrap:wrap; gap:0 1rem; }
+  .category,.date { font: .8rem 'DM Mono',monospace; }
+  .category { color:var(--accent); text-transform:uppercase; letter-spacing:.08em; margin-bottom:.5rem; }
+  h3 { font-size:var(--text-h3); }
+  article h3 { margin-bottom:.75rem; }
+  .text-link { text-decoration-color:var(--rule); margin-top:.35rem; }
+  li { position:relative; display:grid; grid-template-columns:7rem 1fr 10rem; column-gap:2rem; padding-block:1.15rem; }
+  li::before, li::after { content:""; position:absolute; left:7rem; top:0; height:100%; border-left:1px solid; }
+  li:first-child::before { top:2rem; height:calc(100% - 2rem); }
+  li:last-child::before { height:2rem; }
+  li::after { width:.8rem; height:.8rem; top:2rem; transform:translate(-50%,-50%); border:2px solid; border-radius:50%; background:var(--background); }
+  li:first-child::after { background:var(--accent); border-color:var(--accent); }
+  .date { text-align:right; margin:.35rem 1.6rem 0 0; grid-row:1; }
+  li img { grid-column:3; grid-row:1/4; align-self:center; width:100%; height:6.5rem; object-fit:contain; }
+  li :is(h3,p,a) { grid-column:2; }
+  li p { max-width:69ch; margin-top:.5rem; }
+  li a { justify-self:start; }
+  li + li { border-top:1px solid var(--rule-faint); }
+  @media (max-width:740px) {
+    .features { grid-template-columns:1fr; }
+    .story-image { height:auto; max-width:24rem; }
+    li { grid-template-columns:1fr 5rem; column-gap:.75rem; padding-left:1.6rem; }
+    li::before, li::after { left:.45rem; }
+    .date, li h3 { grid-column:1; text-align:left; }
+    li p, li a { grid-column:1/-1; }
+    li img { grid-column:2; grid-row:1/3; height:4rem; }
+  }
+</style>

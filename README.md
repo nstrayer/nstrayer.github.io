@@ -91,9 +91,9 @@ Headings, paragraphs, and content images use multiply blending to feel printed o
 
 ## Page layout
 
-The header and introduction fill the first screen, with content allowed to grow on smaller screens. They share `.page-width` with the sections below. Navigation sits beside the introduction on desktop and wraps below it on mobile. Use sentence-case labels and simple rules; avoid decorative numbering and figure labels.
+The homepage introduces Nick alongside the interest network in `src/components/Network.astro`. Edit interests and connections in `src/data/network.ts`. The SVG renders at build time. Hover or focus a node to highlight its edges. Select an interest to pin its connections and press Escape to clear it. Each project node links to its matching gallery entry using the project ID.
 
-Posts appear before Selected work as a dated list, with the date and tags in a narrow column beside each title. Selected work uses uncropped, borderless images beside descriptions on desktop; on phones each entry leads with its title, then the image, then the points. Every project in `src/data/projects.json` has a `category` and an image `caption`. Local raster images are resized into responsive WebP variants by Astro; GIFs and remote images retain their original formats. The first six projects are visible, with the remaining projects in a native `<details>` disclosure that works without JavaScript.
+`src/components/SelectedWork.astro` contains the three features and short timeline. It looks up project links by stable `id` in `src/data/projects.json`. Keep the homepage’s `#projects` anchor for existing links. The full archive lives at `/projects/`. Each entry’s `group` sets its filter and `category` supplies the more specific label. Use an empty link for a retired demo and keep the source URL when available. All entries remain visible without JavaScript.
 
 ## Deployment
 

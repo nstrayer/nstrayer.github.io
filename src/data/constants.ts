@@ -3,7 +3,7 @@ export const SITE_CONFIG = {
   title: 'Software engineer & data scientist',
   email: 'nick.strayer@gmail.com',
   initials: 'NS',
-  description: 'I am a principal software engineer at Posit, building AI-assisted tools for data science.'
+  description: 'Nick Strayer’s work in software engineering, biostatistics and data journalism, from interactive patient networks to AI tools for data scientists.'
 };
 
 
