@@ -1,6 +1,9 @@
 ---
 import Section from './Section.astro';
 import SectionTitle from './SectionTitle.astro';
+
+const cvPdf = '/Nick-Strayer-CV.pdf';
+const resumePdf = '/Nick-Strayer-Resume.pdf';
 ---
 
 <Section id="cv-resume">
@@ -10,20 +13,20 @@ import SectionTitle from './SectionTitle.astro';
       <h3>CV</h3>
       <p>A comprehensive list of my career accomplishments, publications, and experience.</p>
       <div class="link-row document-links">
-        <a href="http://nickstrayer.me/cv" target="_blank" rel="noopener noreferrer" class="text-link">Read online <span aria-hidden="true">↗</span></a>
-        <a href="https://github.com/nstrayer/cv/raw/master/strayer_cv.pdf" target="_blank" rel="noopener noreferrer" class="text-link">Download PDF <span aria-hidden="true">↓</span></a>
+        <a href={cvPdf} target="_blank" rel="noopener noreferrer" class="text-link">View PDF <span aria-hidden="true">↗</span></a>
+        <a href={cvPdf} download class="text-link">Download PDF <span aria-hidden="true">↓</span></a>
       </div>
     </div>
     <div>
       <h3>Resume</h3>
-      <p>A concise single-page summary of my data science career.</p>
+      <p>A two-page summary of my work in software engineering and data science.</p>
       <div class="link-row document-links">
-        <a href="http://nickstrayer.me/cv/resume.html" target="_blank" rel="noopener noreferrer" class="text-link">Read online <span aria-hidden="true">↗</span></a>
-        <a href="https://github.com/nstrayer/cv/raw/master/strayer_resume.pdf" target="_blank" rel="noopener noreferrer" class="text-link">Download PDF <span aria-hidden="true">↓</span></a>
+        <a href={resumePdf} target="_blank" rel="noopener noreferrer" class="text-link">View PDF <span aria-hidden="true">↗</span></a>
+        <a href={resumePdf} download class="text-link">Download PDF <span aria-hidden="true">↓</span></a>
       </div>
     </div>
   </div>
-  <p class="document-note">Built with my own R package: <a href="https://github.com/nstrayer/cv" target="_blank" rel="noopener noreferrer">github.com/nstrayer/cv</a></p>
+  <p class="document-note">I built an earlier version of my CV with my own R package. <a href="https://github.com/nstrayer/cv" target="_blank" rel="noopener noreferrer">github.com/nstrayer/cv</a></p>
 </Section>
 
 <style>
