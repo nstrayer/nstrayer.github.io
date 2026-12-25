@@ -4,6 +4,8 @@ import SectionTitle from './SectionTitle.astro';
 
 const cvPdf = '/Nick-Strayer-CV.pdf';
 const resumePdf = '/Nick-Strayer-Resume.pdf';
+const cvHtml = '/Nick-Strayer-CV.html';
+const resumeHtml = '/Nick-Strayer-Resume.html';
 ---
 
 <Section id="cv-resume">
@@ -13,6 +15,7 @@ const resumePdf = '/Nick-Strayer-Resume.pdf';
       <h3>CV</h3>
       <p>A comprehensive list of my career accomplishments, publications, and experience.</p>
       <div class="link-row document-links">
+        <a href={cvHtml} target="_blank" rel="noopener noreferrer" class="text-link" aria-label="View CV as HTML">View HTML <span aria-hidden="true">↗</span></a>
         <a href={cvPdf} target="_blank" rel="noopener noreferrer" class="text-link">View PDF <span aria-hidden="true">↗</span></a>
         <a href={cvPdf} download class="text-link">Download PDF <span aria-hidden="true">↓</span></a>
       </div>
@@ -21,6 +24,7 @@ const resumePdf = '/Nick-Strayer-Resume.pdf';
       <h3>Resume</h3>
       <p>A two-page summary of my work in software engineering and data science.</p>
       <div class="link-row document-links">
+        <a href={resumeHtml} target="_blank" rel="noopener noreferrer" class="text-link" aria-label="View résumé as HTML">View HTML <span aria-hidden="true">↗</span></a>
         <a href={resumePdf} target="_blank" rel="noopener noreferrer" class="text-link">View PDF <span aria-hidden="true">↗</span></a>
         <a href={resumePdf} download class="text-link">Download PDF <span aria-hidden="true">↓</span></a>
       </div>
@@ -35,7 +39,8 @@ const resumePdf = '/Nick-Strayer-Resume.pdf';
   .document-grid p { max-width: 42ch; }
   /* Pin each link row to the bottom so the two columns line up. */
   .document-grid > div { display: flex; flex-direction: column; }
-  .document-links { margin-top: auto; padding-top: 1rem; }
+  .document-links { margin-top: auto; padding-top: 1rem; column-gap: 1rem; }
+  .document-links a { white-space: nowrap; }
   .document-note { margin-top: 2rem; font-size: var(--text-caption); color: var(--muted-foreground); }
   @media (max-width: 550px) { .document-grid { grid-template-columns: 1fr; gap: 2rem; } }
 </style>
