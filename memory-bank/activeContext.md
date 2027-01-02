@@ -80,6 +80,8 @@ October 2, 2026 review pass:
 - **Layout:** the homepage opening is `calc(100svh - 6rem)`, so the Posts rule and heading show at the bottom of the first screen. The Posts heading, intro and list share the list's 46rem measure. Project description points have a 0.25rem gap on desktop (0.5rem on phones). The expanded project list has a faint rule above it and a second "Fewer projects ↑" button at the end, which closes the list and returns to the summary; it's hidden without JS. Posts end with an "← All posts" link.
 - Still open: recrop the cut-off project images (R Markdown site, D3 dotplots).
 
+January 2, 2027: `public/Nick-Strayer-Resume.pdf` and `.html` now come from the separate private `nstrayer/resume` repo (`resumes/general.json`). The website copies leave out the phone number, and the HTML has extra CSS that turns the fixed sheets into one fluid page at 856px and below.
+
 Still open (content and cleanup): project categories and captions beyond Positron, post copy typos, the AI note that lists Codex while saying no AI was used, "tech lead" in constants vs "principal software engineer" in the intro, the favicon, social meta tags, and dead code (Skills, Card, SectionDivider, `ui/*`, WebGL, React; the Tailwind utilities are unused apart from preflight).
 
 The user prefers sentence-case labels and understated print cues. They dislike all-caps text and literal publication conventions such as "Fig. 01"; favor typography, spacing, alignment, and fine rules over decorative numbering.
